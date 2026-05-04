@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Contact Laarish | Parents, Schools &amp; Investors</title>
+  <meta name="description" content="Reach out to the Laarish team — whether you are a parent, teacher, school, or investor. Based in Bengaluru, India.">
+  <link rel="canonical" href="https://laarish.com/contact">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact Laarish">
+  <meta property="og:description" content="Reach the Laarish team — parents, teachers, schools, investors.">
+  <meta property="og:url" content="https://laarish.com/contact">
+  <meta property="og:image" content="https://laarish.com/assets/img/og-contact.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="/assets/img/logo-laarish.png">
+  <link rel="apple-touch-icon" href="/assets/img/logo-laarish.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Poppins:wght@400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+
+  <script defer src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/forms.js"></script>
+  <script type="module" defer src="/assets/js/firebase-init.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container site-header__inner">
+      <a href="/" class="site-header__logo" aria-label="Laarish home"><img src="/assets/img/logo-laarish.png" alt="Laarish" class="site-logo-img" width="1536" height="1024"></a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" data-nav-link="home" href="/">Home</a></li>
+          <li><a class="site-nav__link" data-nav-link="app" href="/app">App</a></li>
+          <li><a class="site-nav__link" data-nav-link="programs" href="/programs">Our Programs</a></li>
+          <li><a class="site-nav__link" data-nav-link="about" href="/about">About Us</a></li>
+          <li><a class="site-nav__link" data-nav-link="contact" href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="site-header__ctas">
+        <a class="btn btn--primary" href="/shop">Explore Kits</a>
+      </div>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+      <ul class="mobile-nav__list">
+        <li><a class="mobile-nav__link" href="/">Home</a></li>
+        <li><a class="mobile-nav__link" href="/app">App</a></li>
+        <li><a class="mobile-nav__link" href="/programs">Our Programs</a></li>
+        <li><a class="mobile-nav__link" href="/about">About Us</a></li>
+        <li><a class="mobile-nav__link" href="/contact">Contact</a></li>
+      </ul>
+      <div class="mobile-nav__ctas">
+        <a class="btn btn--primary btn--block" href="/shop">Explore Kits</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="section section--cream">
+      <div class="container">
+        <h1>Contact Laarish</h1>
+        <p style="max-width: 40rem; font-size: var(--fs-body-lg);">Whether you are a parent, teacher, school, or investor — we'd love to hear from you.</p>
+
+        <div style="display: grid; grid-template-columns: 1fr; gap: var(--space-6); margin-top: var(--space-6);">
+
+          <!-- Form — submits via FormSubmit.co AJAX endpoint to info@laarish.com.
+               First-ever submission triggers a one-time confirmation email FormSubmit
+               sends to that inbox; once confirmed, all submissions deliver instantly. -->
+          <form id="contact-form" novalidate
+                data-mailto="info@laarish.com"
+                data-endpoint="https://formsubmit.co/ajax/info@laarish.com"
+                style="background: var(--color-white); padding: var(--space-5); border-radius: var(--radius-md); box-shadow: var(--shadow-card); max-width: 40rem;">
+
+            <!-- FormSubmit.co configuration: subject line, themed table layout,
+                 disable their captcha (we use our own honeypot below), and route
+                 reply-to to whoever filled the form. -->
+            <input type="hidden" name="_subject" value="New message from Laarish website">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_replyto" value="">
+
+            <div class="field--honeypot" aria-hidden="true">
+              <label for="c-company">Company</label>
+              <input id="c-company" name="company" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="form__fields">
+              <div class="field">
+                <label class="field__label" for="c-name">Name <span class="req" aria-hidden="true">*</span></label>
+                <input class="field__input" id="c-name" name="name" type="text" required minlength="2" autocomplete="name">
+                <p class="field__error" role="alert" hidden></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="c-email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input class="field__input" id="c-email" name="email" type="email" required autocomplete="email">
+                <p class="field__error" role="alert" hidden></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="c-phone">Phone</label>
+                <input class="field__input" id="c-phone" name="phone" type="tel" autocomplete="tel">
+                <p class="field__error" role="alert" hidden></p>
+              </div>
+
+              <fieldset class="field" style="border: 0; padding: 0; margin: 0 0 var(--space-3);">
+                <legend class="field__label" style="margin-bottom: var(--space-2);">Who are you? <span class="req" aria-hidden="true">*</span></legend>
+                <div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
+                  <label><input type="radio" name="role" value="Parent" required> Parent</label>
+                  <label><input type="radio" name="role" value="Teacher"> Teacher</label>
+                  <label><input type="radio" name="role" value="School"> School</label>
+                  <label><input type="radio" name="role" value="Investor"> Investor</label>
+                  <label><input type="radio" name="role" value="Other"> Other</label>
+                </div>
+                <p class="field__error" role="alert" hidden></p>
+              </fieldset>
+
+              <div class="field">
+                <label class="field__label" for="c-message">Message <span class="req" aria-hidden="true">*</span></label>
+                <textarea class="field__textarea" id="c-message" name="message" required minlength="10" maxlength="2000" rows="5"></textarea>
+                <p class="field__error" role="alert" hidden></p>
+              </div>
+
+              <div class="form__actions">
+                <button class="btn btn--primary btn--lg" type="submit">Send Message</button>
+              </div>
+              <p class="form__submit-error" role="alert" hidden style="color: var(--color-orange); margin-top: var(--space-3);"></p>
+            </div>
+
+            <div class="form__success" role="status" aria-live="polite" hidden>
+              <strong>Thank you.</strong>
+              <p style="margin: var(--space-2) 0 0;">We've received your message and will reply soon.</p>
+            </div>
+          </form>
+
+          <!-- Static contact info -->
+          <aside style="background: var(--color-navy); color: var(--color-white); padding: var(--space-5); border-radius: var(--radius-md); max-width: 40rem;">
+            <h2 style="color: var(--color-yellow);">Reach us directly</h2>
+            <p><strong>Email:</strong><br><a href="mailto:info@laarish.com" style="color: var(--color-white);">info@laarish.com</a></p>
+            <p><strong>Phone:</strong><br><a href="tel:+918660371431" style="color: var(--color-white);">+91 86603 71431</a></p>
+            <p><strong>Website:</strong><br><a href="https://www.laarish.com" style="color: var(--color-white);">www.laarish.com</a></p>
+            <p><strong>Address:</strong><br>#103, 1st Floor, Sri Ram Luxor Apartments,<br>Kannur, Bengaluru,<br>Karnataka 562149, India</p>
+            <p style="margin-top: var(--space-3); font-size: var(--fs-caption); opacity: 0.85;"><strong>GST:</strong> 29AAMFL4078K1ZM</p>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__col">
+          <img src="/assets/img/logo-laarish.png" alt="Laarish" class="site-footer__logo" width="1536" height="1024">
+          <p class="accent" style="color: var(--color-white);">Play that quietly builds their future.</p>
+        </div>
+        <div class="site-footer__col">
+          <h4>Sitemap</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/app">App</a></li>
+            <li><a href="/programs">Our Programs</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:info@laarish.com">info@laarish.com</a></li>
+            <li><a href="tel:+918660371431">+91 86603 71431</a></li>
+            <li>#103, 1st Floor, Sri Ram Luxor Apartments,<br>Kannur, Bengaluru, Karnataka 562149, India</li>
+            <li style="font-size: var(--fs-caption); opacity: 0.75; margin-top: var(--space-2);">GST: 29AAMFL4078K1ZM</li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h4>Ecosystem</h4>
+          <ul>
+            <li><a href="/shop">Shop</a></li>
+            <li><a href="https://app.laarish.com">Vision Discovery App</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>&copy; <span data-year>2026</span> Laarish Experiential Toys LLP · Bengaluru, India</span>
+        <span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

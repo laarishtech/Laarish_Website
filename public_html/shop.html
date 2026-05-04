@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Shop Laarish Kits — Hands-on Learning for Ages 5–16 | Laarish</title>
+  <meta name="description" content="Buy the I Am An Agriculturist kit (₹1,499). Eco-friendly, NEP 2020 aligned, paired with the Laarish companion app. Architect, ElectroTechnician and Lattice coming soon.">
+  <link rel="canonical" href="https://laarish.com/shop">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shop Laarish Kits — Hands-on Learning for Ages 5–16">
+  <meta property="og:description" content="Buy the I Am An Agriculturist kit. Eco-friendly, NEP 2020 aligned. Architect, ElectroTechnician, Lattice coming soon.">
+  <meta property="og:url" content="https://laarish.com/shop">
+  <meta property="og:image" content="https://laarish.com/assets/img/og-shop.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="/assets/img/logo-laarish.png">
+  <link rel="apple-touch-icon" href="/assets/img/logo-laarish.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Poppins:wght@400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/shop.css">
+
+  <script defer src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/shop.js"></script>
+  <script type="module" defer src="/assets/js/firebase-init.js"></script>
+</head>
+<body class="page-shop">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container site-header__inner">
+      <a href="/" class="site-header__logo" aria-label="Laarish home"><img src="/assets/img/logo-laarish.png" alt="Laarish" class="site-logo-img" width="1536" height="1024"></a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" data-nav-link="home" href="/">Home</a></li>
+          <li><a class="site-nav__link" data-nav-link="app" href="/app">App</a></li>
+          <li><a class="site-nav__link" data-nav-link="programs" href="/programs">Our Programs</a></li>
+          <li><a class="site-nav__link" data-nav-link="about" href="/about">About Us</a></li>
+          <li><a class="site-nav__link" data-nav-link="contact" href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="site-header__ctas">
+        <a class="btn btn--primary" href="/shop">Explore Kits</a>
+      </div>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+      <ul class="mobile-nav__list">
+        <li><a class="mobile-nav__link" href="/">Home</a></li>
+        <li><a class="mobile-nav__link" href="/app">App</a></li>
+        <li><a class="mobile-nav__link" href="/programs">Our Programs</a></li>
+        <li><a class="mobile-nav__link" href="/about">About Us</a></li>
+        <li><a class="mobile-nav__link" href="/contact">Contact</a></li>
+      </ul>
+      <div class="mobile-nav__ctas">
+        <a class="btn btn--primary btn--block" href="/shop">Explore Kits</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================================================
+         HERO — editorial split with floating motifs + product peek
+         ============================================================ -->
+    <section class="shop-hero" aria-labelledby="shop-hero-title">
+      <div class="shop-hero__bg" aria-hidden="true">
+        <span class="shop-hero__blob shop-hero__blob--a"></span>
+        <span class="shop-hero__blob shop-hero__blob--b"></span>
+        <span class="shop-hero__blob shop-hero__blob--c"></span>
+      </div>
+
+      <div class="container shop-hero__inner">
+        <div class="shop-hero__copy" data-reveal>
+          <span class="shop-hero__eyebrow">
+            <span class="shop-hero__pulse" aria-hidden="true"></span>
+            Now shipping across India
+          </span>
+          <h1 class="shop-hero__title" id="shop-hero-title">
+            Give your child the tools to discover <em>who they can become.</em>
+          </h1>
+          <p class="shop-hero__sub">Hands-on experiential learning kits for ages 5&ndash;16. Eco-friendly. NEP 2020 aligned. Paired with a story-driven companion app.</p>
+
+          <div class="shop-hero__ctas">
+            <a class="btn btn--primary btn--lg" href="#featured">
+              Shop the Agriculturist
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#how-it-works">How it works</a>
+          </div>
+
+          <ul class="shop-hero__stats" role="list">
+            <li>
+              <strong data-counter data-target="1499" data-prefix="&#8377;">&#8377;0</strong>
+              <span>Starting price</span>
+            </li>
+            <li>
+              <strong data-counter data-target="5">0</strong>
+              <span>Weeks of activities</span>
+            </li>
+            <li>
+              <strong data-counter data-target="100" data-suffix="%">0%</strong>
+              <span>Eco-friendly materials</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="shop-hero__art" data-reveal data-reveal-delay="120" aria-hidden="true">
+          <div class="shop-hero__card">
+            <img src="/assets/img/stages/dream-makers.jpg" alt="" loading="eager" decoding="async">
+            <span class="shop-hero__chip shop-hero__chip--top">Best seller</span>
+            <span class="shop-hero__chip shop-hero__chip--bottom">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+              Loved by parents
+            </span>
+          </div>
+          <span class="shop-hero__sticker shop-hero__sticker--seed" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 56V28"/><path d="M32 28C20 28 12 20 12 8c12 0 20 8 20 20Z"/><path d="M32 28c12 0 20-8 20-20-12 0-20 8-20 20Z"/></svg>
+          </span>
+          <span class="shop-hero__sticker shop-hero__sticker--spark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6v12M32 46v12M6 32h12M46 32h12M14 14l8 8M50 50l-8-8M50 14l-8 8M14 50l8-8"/></svg>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TRUST MARQUEE — auto-scrolling brand promises
+         ============================================================ -->
+    <section class="trust-bar" aria-label="Why parents trust Laarish">
+      <div class="trust-bar__track" aria-hidden="false">
+        <div class="trust-bar__group">
+          <span class="trust-signal"><svg class="trust-signal__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg>Eco-friendly cellulose fibre</span>
+          <span class="trust-bar__dot" aria-hidden="true"></span>
+          <span class="trust-signal"><svg class="trust-signal__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>NEP 2020 aligned</span>
+          <span class="trust-bar__dot" aria-hidden="true"></span>
+          <span class="trust-signal"><svg class="trust-signal__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4z"/></svg>Companion app included</span>
+          <span class="trust-bar__dot" aria-hidden="true"></span>
+          <span class="trust-signal"><svg class="trust-signal__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>Free shipping above &#8377;999</span>
+          <span class="trust-bar__dot" aria-hidden="true"></span>
+          <span class="trust-signal"><svg class="trust-signal__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/></svg>7-day returns on unopened kits</span>
+          <span class="trust-bar__dot" aria-hidden="true"></span>
+        </div>
+        <div class="trust-bar__group" aria-hidden="true">
+          <span class="trust-signal"><svg class="trust-signal__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg>Eco-friendly cellulose fibre</span>
+          <span class="trust-bar__dot"></span>
+          <span class="trust-signal"><svg class="trust-signal__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>NEP 2020 aligned</span>
+          <span class="trust-bar__dot"></span>
+          <span class="trust-signal"><svg class="trust-signal__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4z"/></svg>Companion app included</span>
+          <span class="trust-bar__dot"></span>
+          <span class="trust-signal"><svg class="trust-signal__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>Free shipping above &#8377;999</span>
+          <span class="trust-bar__dot"></span>
+          <span class="trust-signal"><svg class="trust-signal__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/></svg>7-day returns on unopened kits</span>
+          <span class="trust-bar__dot"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         STICKY SUB-NAV — anchors + persistent buy bar
+         ============================================================ -->
+    <div class="shop-subnav" id="shop-subnav" aria-label="Shop sections">
+      <div class="container shop-subnav__inner">
+        <nav class="shop-subnav__links" aria-label="Jump to section">
+          <a href="#featured" class="shop-subnav__link is-active">Featured</a>
+          <a href="#kits" class="shop-subnav__link">All kits</a>
+          <a href="#why" class="shop-subnav__link">Why Laarish</a>
+          <a href="#how-it-works" class="shop-subnav__link">How it works</a>
+          <a href="#compare" class="shop-subnav__link">Compare</a>
+          <a href="#faq" class="shop-subnav__link">FAQ</a>
+        </nav>
+        <div class="shop-subnav__cta">
+          <span class="shop-subnav__price">&#8377;1,499</span>
+          <button type="button" class="btn btn--primary js-buy-now" data-product="agriculturist" data-amount="149900">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         FEATURED KIT — premium product showcase with gallery + tabs
+         ============================================================ -->
+    <section class="section section--cream featured" id="featured" aria-labelledby="featured-title">
+      <div class="container featured__inner">
+
+        <div class="featured__gallery" data-reveal>
+          <div class="featured__stage">
+            <span class="featured__badge">Available now</span>
+            <button type="button" class="featured__zoom" aria-label="Zoom image">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+            </button>
+            <div class="featured__slides" data-gallery>
+              <img class="featured__slide is-active" data-slide="0" src="/assets/img/stages/dream-makers.jpg" alt="Open Laarish Agriculturist kit box showing soil, seeds, coco peat, fertiliser pellets and seed packets." loading="lazy" decoding="async">
+              <img class="featured__slide" data-slide="1" src="/assets/img/stages/mini-makers.jpg" alt="Children planting seeds in peat pots." loading="lazy" decoding="async">
+              <img class="featured__slide" data-slide="2" src="/assets/img/stages/inventors.jpg" alt="Companion app showing growth tree progress." loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="featured__thumbs" role="tablist" aria-label="Product images">
+            <button type="button" class="featured__thumb is-active" data-thumb="0" role="tab" aria-selected="true" aria-label="Show kit contents">
+              <img src="/assets/img/stages/dream-makers.jpg" alt="">
+            </button>
+            <button type="button" class="featured__thumb" data-thumb="1" role="tab" aria-selected="false" aria-label="Show planting activity">
+              <img src="/assets/img/stages/mini-makers.jpg" alt="">
+            </button>
+            <button type="button" class="featured__thumb" data-thumb="2" role="tab" aria-selected="false" aria-label="Show companion app">
+              <img src="/assets/img/stages/inventors.jpg" alt="">
+            </button>
+          </div>
+        </div>
+
+        <div class="featured__detail" data-reveal data-reveal-delay="100">
+          <div class="featured__meta">
+            <span class="featured__age">Ages 5&ndash;12</span>
+            <span class="featured__rating" aria-label="Loved by 200+ early families">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+              <span class="featured__rating-text">Loved by 200+ early families</span>
+            </span>
+          </div>
+
+          <h2 class="featured__title" id="featured-title">I Am An Agriculturist</h2>
+          <p class="featured__tagline">Sow Dreams. Grow Minds. Where curious hands become little agriculturists.</p>
+
+          <div class="featured__price-row">
+            <div class="featured__price">
+              <span class="featured__price-amount">&#8377;1,499</span>
+              <span class="featured__price-meta">Inclusive of taxes &middot; Free shipping</span>
+            </div>
+            <span class="featured__instock">
+              <span class="featured__dot" aria-hidden="true"></span>
+              In stock &middot; Ships in 3&ndash;5 days
+            </span>
+          </div>
+
+          <div class="featured__highlights">
+            <div class="featured__highlight">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V8"/><path d="M5 12c4 0 7-3 7-7-4 0-7 3-7 7Z"/><path d="M19 12c-4 0-7-3-7-7 4 0 7 3 7 7Z"/></svg>
+              <span>5-week guided journey</span>
+            </div>
+            <div class="featured__highlight">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+              <span>Companion app included</span>
+            </div>
+            <div class="featured__highlight">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>NEP 2020 aligned</span>
+            </div>
+            <div class="featured__highlight">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>
+              <span>Plastic-free packaging</span>
+            </div>
+          </div>
+
+          <div class="featured__tabs" data-tabs>
+            <div class="featured__tablist" role="tablist" aria-label="Product details">
+              <button type="button" class="featured__tab is-active" role="tab" aria-selected="true" data-tab="inside">What's inside</button>
+              <button type="button" class="featured__tab" role="tab" aria-selected="false" data-tab="learn">What they'll learn</button>
+              <button type="button" class="featured__tab" role="tab" aria-selected="false" data-tab="ship">Shipping &amp; care</button>
+            </div>
+
+            <div class="featured__panels">
+              <div class="featured__panel is-active" role="tabpanel" data-panel="inside">
+                <ul class="featured__inside">
+                  <li><span class="featured__inside-dot" style="--c: var(--color-orange)"></span> Coco Peat</li>
+                  <li><span class="featured__inside-dot" style="--c: var(--color-teal)"></span> Red Soil</li>
+                  <li><span class="featured__inside-dot" style="--c: var(--color-yellow)"></span> Fertiliser Pellets</li>
+                  <li><span class="featured__inside-dot" style="--c: var(--color-green)"></span> Seed Packets &mdash; Herbs, Tomato, Flowers</li>
+                  <li><span class="featured__inside-dot" style="--c: var(--color-purple)"></span> Peat Pots</li>
+                  <li><span class="featured__inside-dot" style="--c: var(--color-navy)"></span> Companion App Access</li>
+                </ul>
+              </div>
+              <div class="featured__panel" role="tabpanel" data-panel="learn" hidden>
+                <p>A guided multi-week journey: prepare soil, sow seeds, nurture seedlings, and track growth in the companion app's living tree. Children build patience, observation, and responsibility &mdash; the seeds of lifelong scientific thinking.</p>
+              </div>
+              <div class="featured__panel" role="tabpanel" data-panel="ship" hidden>
+                <p>Standard delivery 3&ndash;5 business days across India. Express options available at checkout. Store materials in a cool, dry place. Refer to the in-box guide for safe handling of soil and pellets.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="featured__ctas">
+            <button type="button" class="btn btn--primary btn--lg js-buy-now" data-product="agriculturist" data-amount="149900">
+              Buy Now &mdash; &#8377;1,499
+            </button>
+            <button type="button" class="btn btn--ghost btn--lg js-buy-now" data-product="agriculturist-gift" data-amount="149900">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13"/><path d="M19 12H5"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C9 3 12 5 12 8"/><path d="M16.5 8a2.5 2.5 0 0 0 0-5C15 3 12 5 12 8"/></svg>
+              Send as a gift
+            </button>
+          </div>
+
+          <p class="featured__guarantee">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+            7-day return on unopened kits &middot; Made by Laarish in India
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ALL KITS — refined grid with filter pills
+         ============================================================ -->
+    <section class="section section--white" id="kits" aria-labelledby="kits-title">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <span class="section__eyebrow">The Laarish Library</span>
+          <h2 class="section__title" id="kits-title">Choose your child's next adventure.</h2>
+          <p class="section__lead">Each kit pairs hands-on materials with a story-driven companion app, so building isn't busywork &mdash; it's the story moving forward.</p>
+        </header>
+
+        <div class="kit-filters" role="tablist" aria-label="Filter kits">
+          <button type="button" class="kit-filter is-active" data-filter="all" role="tab" aria-selected="true">All kits</button>
+          <button type="button" class="kit-filter" data-filter="available" role="tab" aria-selected="false">Available now</button>
+          <button type="button" class="kit-filter" data-filter="soon" role="tab" aria-selected="false">Coming soon</button>
+          <button type="button" class="kit-filter" data-filter="5-12" role="tab" aria-selected="false">Ages 5&ndash;12</button>
+          <button type="button" class="kit-filter" data-filter="8-16" role="tab" aria-selected="false">Ages 8&ndash;16</button>
+        </div>
+
+        <div class="kit-grid">
+
+          <article class="kit-card kit-card--available" data-kit="agriculturist" data-status="available" data-age="5-12" aria-labelledby="kit-agriculturist-title" data-reveal>
+            <div class="kit-card__media">
+              <span class="kit-card__badge kit-card__badge--available">Available</span>
+              <span class="kit-card__pricepill">&#8377;1,499</span>
+              <img src="/assets/img/stages/dream-makers.jpg" alt="Open Laarish Agriculturist kit." width="800" height="600" loading="lazy" decoding="async">
+              <div class="kit-card__hover">
+                <button type="button" class="btn btn--primary btn--block js-buy-now" data-product="agriculturist" data-amount="149900">Buy now</button>
+                <a href="#featured" class="kit-card__hover-link">View details &rarr;</a>
+              </div>
+            </div>
+            <div class="kit-card__body">
+              <span class="kit-card__age">Ages 5&ndash;12</span>
+              <h3 class="kit-card__title" id="kit-agriculturist-title">I Am An Agriculturist</h3>
+              <p class="kit-card__tagline">Sow Dreams. Grow Minds.</p>
+              <ul class="kit-card__chips" aria-label="Skills">
+                <li>Patience</li>
+                <li>Observation</li>
+                <li>Responsibility</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="kit-card kit-card--soon" data-kit="architect" data-status="soon" data-age="7-14" aria-labelledby="kit-architect-title" data-reveal data-reveal-delay="80">
+            <div class="kit-card__media kit-card__media--yellow">
+              <span class="kit-card__badge kit-card__badge--soon">Coming soon</span>
+              <img src="/assets/img/stages/inventors.jpg" alt="Concept image of the I Am Architect kit." width="800" height="600" loading="lazy" decoding="async">
+              <div class="kit-card__hover">
+                <button type="button" class="btn btn--primary btn--block js-notify-me" data-product="architect" data-product-name="I Am An Architect">Notify me</button>
+              </div>
+            </div>
+            <div class="kit-card__body">
+              <span class="kit-card__age">Ages 7&ndash;14</span>
+              <h3 class="kit-card__title" id="kit-architect-title">I Am An Architect</h3>
+              <p class="kit-card__tagline">From blueprint to build.</p>
+              <ul class="kit-card__chips" aria-label="Skills">
+                <li>Spatial thinking</li>
+                <li>Design</li>
+                <li>Engineering</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="kit-card kit-card--soon" data-kit="electrotechnician" data-status="soon" data-age="8-16" aria-labelledby="kit-electro-title" data-reveal data-reveal-delay="160">
+            <div class="kit-card__media kit-card__media--orange">
+              <span class="kit-card__badge kit-card__badge--soon">Coming soon</span>
+              <img src="/assets/img/stages/mini-makers.jpg" alt="Concept image of the I Am ElectroTechnician kit." width="800" height="600" loading="lazy" decoding="async">
+              <div class="kit-card__hover">
+                <button type="button" class="btn btn--primary btn--block js-notify-me" data-product="electrotechnician" data-product-name="I Am An ElectroTechnician">Notify me</button>
+              </div>
+            </div>
+            <div class="kit-card__body">
+              <span class="kit-card__age">Ages 8&ndash;16</span>
+              <h3 class="kit-card__title" id="kit-electro-title">I Am An ElectroTechnician</h3>
+              <p class="kit-card__tagline">Wire it. Power it. Build the future.</p>
+              <ul class="kit-card__chips" aria-label="Skills">
+                <li>Circuits</li>
+                <li>Energy</li>
+                <li>Problem-solving</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="kit-card kit-card--mystery" data-kit="lattice" data-status="soon" data-age="tba" aria-labelledby="kit-lattice-title" data-reveal data-reveal-delay="240">
+            <div class="kit-card__media kit-card__media--mystery" aria-hidden="true">
+              <span class="kit-card__badge kit-card__badge--mystery">New line</span>
+              <span class="kit-card__media-mark">Lattice</span>
+              <span class="kit-card__media-tagline">Coming Soon</span>
+              <div class="kit-card__hover">
+                <button type="button" class="btn btn--purple btn--block js-notify-me" data-product="lattice" data-product-name="Lattice">Join the waitlist</button>
+              </div>
+            </div>
+            <div class="kit-card__body">
+              <span class="kit-card__age">Age TBA</span>
+              <h3 class="kit-card__title" id="kit-lattice-title">Lattice</h3>
+              <p class="kit-card__tagline">A new kind of learning.</p>
+              <ul class="kit-card__chips" aria-label="Skills">
+                <li>Mystery</li>
+                <li>Discovery</li>
+                <li>Imagination</li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         WHY LAARISH — pillar cards with animated icons
+         ============================================================ -->
+    <section class="section section--cream why" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <span class="section__eyebrow">Built differently</span>
+          <h2 class="section__title" id="why-title">Why Laarish?</h2>
+          <p class="section__lead">Three commitments that shape every kit, from the soil in the box to the story in the app.</p>
+        </header>
+
+        <div class="why-grid">
+          <article class="why-card" data-reveal>
+            <span class="why-card__num" aria-hidden="true">01</span>
+            <span class="why-card__icon why-card__icon--teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg>
+            </span>
+            <h3 class="why-card__title">Rooted in science</h3>
+            <p>Built on NEP 2020 guidelines and Piaget's developmental theory. Every activity maps to your child's cognitive stage.</p>
+          </article>
+
+          <article class="why-card" data-reveal data-reveal-delay="100">
+            <span class="why-card__num" aria-hidden="true">02</span>
+            <span class="why-card__icon why-card__icon--green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            </span>
+            <h3 class="why-card__title">Made to last</h3>
+            <p>Eco-friendly cellulose fibre components. No plastic. Designed for repeated use and genuine exploration.</p>
+          </article>
+
+          <article class="why-card" data-reveal data-reveal-delay="200">
+            <span class="why-card__num" aria-hidden="true">03</span>
+            <span class="why-card__icon why-card__icon--purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+            </span>
+            <h3 class="why-card__title">Beyond the box</h3>
+            <p>Every kit unlocks a companion app with story episodes, a progress tree, and learning milestones your child earns.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         HOW IT WORKS — connected timeline steps
+         ============================================================ -->
+    <section class="section section--white how" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <span class="section__eyebrow">Three simple steps</span>
+          <h2 class="section__title" id="how-title">From doorstep to discovery.</h2>
+        </header>
+
+        <ol class="how-steps">
+          <li class="how-step" data-reveal>
+            <span class="how-step__num">1</span>
+            <span class="how-step__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            </span>
+            <h3 class="how-step__title">Order your kit</h3>
+            <p>Pick your child's kit and we'll deliver to your door in 3&ndash;5 days.</p>
+          </li>
+          <li class="how-step" data-reveal data-reveal-delay="120">
+            <span class="how-step__num">2</span>
+            <span class="how-step__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m7.5 4.27 9 5.15"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            </span>
+            <h3 class="how-step__title">Open &amp; explore</h3>
+            <p>Unbox the materials, follow the guided activity guide, and begin building.</p>
+          </li>
+          <li class="how-step" data-reveal data-reveal-delay="240">
+            <span class="how-step__num">3</span>
+            <span class="how-step__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+            </span>
+            <h3 class="how-step__title">Unlock the app</h3>
+            <p>Scan the QR, pair the kit, and watch your child's learning tree grow.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         COMPARE — at-a-glance product matrix
+         ============================================================ -->
+    <section class="section section--cream compare" id="compare" aria-labelledby="compare-title">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <span class="section__eyebrow">Side by side</span>
+          <h2 class="section__title" id="compare-title">Compare the kits.</h2>
+          <p class="section__lead">A quick look at what each kit teaches, who it's for, and when it's available.</p>
+        </header>
+
+        <div class="compare__wrap" data-reveal>
+          <table class="compare__table" aria-label="Compare Laarish kits">
+            <thead>
+              <tr>
+                <th scope="col"></th>
+                <th scope="col" class="compare__h compare__h--featured">
+                  <span class="compare__chip">Available</span>
+                  Agriculturist
+                </th>
+                <th scope="col" class="compare__h">
+                  <span class="compare__chip compare__chip--soon">Soon</span>
+                  Architect
+                </th>
+                <th scope="col" class="compare__h">
+                  <span class="compare__chip compare__chip--soon">Soon</span>
+                  ElectroTechnician
+                </th>
+                <th scope="col" class="compare__h">
+                  <span class="compare__chip compare__chip--mystery">New line</span>
+                  Lattice
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Ages</th>
+                <td>5&ndash;12</td>
+                <td>7&ndash;14</td>
+                <td>8&ndash;16</td>
+                <td>TBA</td>
+              </tr>
+              <tr>
+                <th scope="row">Core skill</th>
+                <td>Patience &amp; observation</td>
+                <td>Spatial thinking &amp; design</td>
+                <td>Circuits &amp; problem-solving</td>
+                <td>&mdash;</td>
+              </tr>
+              <tr>
+                <th scope="row">Companion app</th>
+                <td><span class="compare__yes" aria-label="Yes">&#10003;</span></td>
+                <td><span class="compare__yes" aria-label="Yes">&#10003;</span></td>
+                <td><span class="compare__yes" aria-label="Yes">&#10003;</span></td>
+                <td><span class="compare__no" aria-label="To be announced">&mdash;</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Eco materials</th>
+                <td><span class="compare__yes">&#10003;</span></td>
+                <td><span class="compare__yes">&#10003;</span></td>
+                <td><span class="compare__yes">&#10003;</span></td>
+                <td><span class="compare__yes">&#10003;</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Price</th>
+                <td><strong>&#8377;1,499</strong></td>
+                <td>TBA</td>
+                <td>TBA</td>
+                <td>TBA</td>
+              </tr>
+              <tr class="compare__cta-row">
+                <th scope="row" class="visually-hidden">Action</th>
+                <td><button type="button" class="btn btn--primary btn--block js-buy-now" data-product="agriculturist" data-amount="149900">Buy now</button></td>
+                <td><button type="button" class="btn btn--ghost btn--block js-notify-me" data-product="architect" data-product-name="I Am An Architect">Notify me</button></td>
+                <td><button type="button" class="btn btn--ghost btn--block js-notify-me" data-product="electrotechnician" data-product-name="I Am An ElectroTechnician">Notify me</button></td>
+                <td><button type="button" class="btn btn--ghost btn--block js-notify-me" data-product="lattice" data-product-name="Lattice">Waitlist</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TESTIMONIALS — slider with controls
+         Placeholder cards per brief — Maaz/team to supply 2–3 real
+         parent quotes from pilot testing.
+         ============================================================ -->
+    <section class="section section--white testimonials" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <header class="section__head" data-reveal>
+          <span class="section__eyebrow">Real parents, real change</span>
+          <h2 class="section__title" id="testimonials-title">What parents are saying.</h2>
+          <p class="section__lead"><em>Quotes pending pilot testing &mdash; placeholders below.</em></p>
+        </header>
+
+        <div class="t-slider" data-slider>
+          <button type="button" class="t-slider__nav t-slider__nav--prev" aria-label="Previous testimonial">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+
+          <div class="t-slider__viewport">
+            <ol class="t-slider__track">
+              <li class="t-card">
+                <div class="t-card__stars" aria-label="5 out of 5 stars">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+                </div>
+                <blockquote class="t-card__quote">
+                  &ldquo;[PLACEHOLDER &mdash; ADD PARENT QUOTE: 3&ndash;4 lines about how the Agriculturist kit changed their child's daily routine, what they observed in their child after the first week, and why they would recommend Laarish to other parents.]&rdquo;
+                </blockquote>
+                <footer class="t-card__meta">
+                  <span class="t-card__avatar" aria-hidden="true">P</span>
+                  <span><strong>[Parent Name]</strong>, [City]<br><span>Parent of [Child Name], age [Child Age]</span></span>
+                </footer>
+              </li>
+              <li class="t-card">
+                <div class="t-card__stars" aria-label="5 out of 5 stars">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+                </div>
+                <blockquote class="t-card__quote">
+                  &ldquo;[PLACEHOLDER &mdash; ADD PARENT QUOTE: 3&ndash;4 lines about the companion app experience, how the story episodes engaged their child, and what surprised them most about the Laarish approach.]&rdquo;
+                </blockquote>
+                <footer class="t-card__meta">
+                  <span class="t-card__avatar" aria-hidden="true">P</span>
+                  <span><strong>[Parent Name]</strong>, [City]<br><span>Parent of [Child Name], age [Child Age]</span></span>
+                </footer>
+              </li>
+              <li class="t-card">
+                <div class="t-card__stars" aria-label="5 out of 5 stars">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+                </div>
+                <blockquote class="t-card__quote">
+                  &ldquo;[PLACEHOLDER &mdash; ADD PARENT QUOTE: 3&ndash;4 lines on long-term value &mdash; what skills the parent has seen develop, how it compares to other learning toys they've bought, and why this is worth the investment.]&rdquo;
+                </blockquote>
+                <footer class="t-card__meta">
+                  <span class="t-card__avatar" aria-hidden="true">P</span>
+                  <span><strong>[Parent Name]</strong>, [City]<br><span>Parent of [Child Name], age [Child Age]</span></span>
+                </footer>
+              </li>
+            </ol>
+          </div>
+
+          <button type="button" class="t-slider__nav t-slider__nav--next" aria-label="Next testimonial">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+
+          <div class="t-slider__dots" role="tablist" aria-label="Testimonial pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FAQ — accordion with smooth animations
+         ============================================================ -->
+    <section class="section section--cream faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-container">
+        <header class="section__head section__head--center" data-reveal>
+          <span class="section__eyebrow">Got questions?</span>
+          <h2 class="section__title" id="faq-title">Frequently asked questions.</h2>
+        </header>
+
+        <div class="faq-list">
+          <details class="faq-item" data-reveal>
+            <summary>What age is this kit suitable for?</summary>
+            <div class="faq-item__body"><p>The I Am An Agriculturist kit is designed for children aged 5&ndash;12 years. Activities are tiered so younger children (with parent guidance) and older children can both engage meaningfully.</p></div>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>Is the companion app included in the kit price?</summary>
+            <div class="faq-item__body"><p>Yes. Every kit includes access to the Laarish companion app. Download it for free on Android or iOS and pair your kit using the QR code inside the box.</p></div>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>What materials are used? Are they safe?</summary>
+            <div class="faq-item__body"><p>All Laarish kits are made from eco-friendly cellulose fibre materials. Components are non-toxic and child-safe. Full material details are available on each product page.</p></div>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>How long does delivery take?</summary>
+            <div class="faq-item__body"><p>We deliver across India. Standard delivery takes 3&ndash;5 business days. Express delivery options are available at checkout.</p></div>
+          </details>
+          <details class="faq-item" data-reveal>
+            <summary>Can I get a refund if my child doesn't like it?</summary>
+            <div class="faq-item__body"><p>We offer a 7-day return policy on unopened kits. For concerns about opened kits, please reach out to us at <a href="mailto:info@laarish.com">info@laarish.com</a> and our team will make it right.</p></div>
+          </details>
+        </div>
+
+        <p class="faq-foot" data-reveal>
+          Still curious? <a href="/contact">Talk to us</a> &mdash; we usually reply within a day.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FINAL CTA — bold closer
+         ============================================================ -->
+    <section class="final-cta" aria-labelledby="final-cta-title">
+      <div class="final-cta__bg" aria-hidden="true"></div>
+      <div class="container final-cta__inner" data-reveal>
+        <span class="final-cta__eyebrow">Limited early-availability stock</span>
+        <h2 id="final-cta-title">Your child's first step into who they can become starts here.</h2>
+        <p>Order the I Am An Agriculturist kit today and join the families building the next generation of curious minds.</p>
+        <div class="final-cta__ctas">
+          <button type="button" class="btn btn--primary btn--lg js-buy-now" data-product="agriculturist" data-amount="149900">Buy Now &mdash; &#8377;1,499</button>
+          <a class="btn btn--ghost btn--lg final-cta__link" href="/contact">Have a question?</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__col">
+          <img src="/assets/img/logo-laarish.png" alt="Laarish" class="site-footer__logo" width="1536" height="1024">
+          <p class="accent" style="color: var(--color-white);">Play that quietly builds their future.</p>
+        </div>
+        <div class="site-footer__col">
+          <h4>Sitemap</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/app">App</a></li>
+            <li><a href="/programs">Our Programs</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:info@laarish.com">info@laarish.com</a></li>
+            <li><a href="tel:+918660371431">+91 86603 71431</a></li>
+            <li>#103, 1st Floor, Sri Ram Luxor Apartments,<br>Kannur, Bengaluru, Karnataka 562149, India</li>
+            <li style="font-size: var(--fs-caption); opacity: 0.75; margin-top: var(--space-2);">GST: 29AAMFL4078K1ZM</li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h4>Ecosystem</h4>
+          <ul>
+            <li><a href="/shop">Shop</a></li>
+            <li><a href="https://app.laarish.com">Vision Discovery App</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>&copy; <span data-year>2026</span> Laarish Experiential Toys LLP &middot; Bengaluru, India</span>
+        <span><a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       STICKY BUY BAR — slides up after hero leaves viewport
+       ============================================================ -->
+  <div class="buy-bar" id="buy-bar" aria-hidden="true">
+    <div class="container buy-bar__inner">
+      <div class="buy-bar__product">
+        <img src="/assets/img/stages/dream-makers.jpg" alt="" class="buy-bar__thumb">
+        <div class="buy-bar__copy">
+          <strong>I Am An Agriculturist</strong>
+          <span>Ages 5&ndash;12 &middot; In stock</span>
+        </div>
+      </div>
+      <div class="buy-bar__cta">
+        <span class="buy-bar__price">&#8377;1,499</span>
+        <button type="button" class="btn btn--primary js-buy-now" data-product="agriculturist" data-amount="149900">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       IMAGE LIGHTBOX — for featured gallery zoom
+       ============================================================ -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Product image">
+    <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
+    <img src="" alt="" class="lightbox__img" id="lightbox-img">
+  </div>
+
+  <!-- ============================================================
+       NOTIFY ME modal (used by all 'Notify Me' / 'Join Waitlist')
+       ============================================================ -->
+  <div id="notify-modal" class="notify-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="notify-modal-title">
+    <div class="notify-modal__card">
+      <button type="button" class="notify-modal__close" aria-label="Close">&times;</button>
+      <h3 id="notify-modal-title" class="notify-modal__title">You&rsquo;re on the list!</h3>
+      <p class="notify-modal__sub">Tell us where to reach you when <strong data-notify-product>this kit</strong> launches.</p>
+      <form class="notify-form" novalidate>
+        <input type="hidden" name="kit" data-notify-kit value="">
+
+        <div class="field">
+          <label class="field__label" for="n-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+          <input class="field__input" id="n-name" name="name" type="text" required minlength="2" autocomplete="name">
+        </div>
+        <div class="field">
+          <label class="field__label" for="n-email">Email Address <span class="req" aria-hidden="true">*</span></label>
+          <input class="field__input" id="n-email" name="email" type="email" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label class="field__label" for="n-phone">WhatsApp Number <span class="field__hint">(optional)</span></label>
+          <input class="field__input" id="n-phone" name="phone" type="tel" autocomplete="tel">
+        </div>
+        <div class="form__actions">
+          <button class="btn btn--primary btn--lg btn--block" type="submit">Add me to the list</button>
+        </div>
+        <p class="notify-form__success" role="status" aria-live="polite" hidden><strong>Thank you.</strong> Laarish will let you know first.</p>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

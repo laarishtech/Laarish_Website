@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://laarish.com/sitemap.xml

@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>The Laarish App — Vision Discovery & Academics on Mobile | Laarish</title>
+  <meta name="description" content="The Laarish mobile app brings every kit to life with AI mentors, hands-on profession journeys, and syllabus-aligned academics — privacy-first, ad-free, and built for children.">
+  <link rel="canonical" href="https://laarish.com/app">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Laarish App — One app, two ways to grow">
+  <meta property="og:description" content="Vision Discovery and Academics in a child-safe mobile experience. Coming soon to Android and iOS.">
+  <meta property="og:url" content="https://laarish.com/app">
+  <meta property="og:image" content="https://laarish.com/assets/img/logo-laarish.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="/assets/img/logo-laarish.png">
+  <link rel="apple-touch-icon" href="/assets/img/logo-laarish.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Poppins:wght@400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+
+  <style>
+    /* ====== App page styles — co-located, scoped via .app- prefix ====== */
+
+    /* Reveal-on-scroll: starts hidden, fades up when in view */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 700ms ease-out, transform 700ms ease-out; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ---- Hero ----------------------------------------------------------- */
+    .app-hero {
+      position: relative;
+      padding-block: var(--space-7);
+      background: var(--color-cream);
+      overflow: hidden;
+    }
+    @media (min-width: 768px) { .app-hero { padding-block: var(--space-8); } }
+    .app-hero::before {
+      content: '';
+      position: absolute;
+      width: 480px; height: 480px;
+      background: radial-gradient(circle, rgba(255, 210, 0, 0.18) 0%, transparent 70%);
+      top: -120px; right: -120px;
+      pointer-events: none;
+    }
+    .app-hero::after {
+      content: '';
+      position: absolute;
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, rgba(0, 201, 167, 0.15) 0%, transparent 70%);
+      bottom: -100px; left: -80px;
+      pointer-events: none;
+    }
+    .app-hero__grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      align-items: center;
+      z-index: 1;
+    }
+    @media (min-width: 1024px) { .app-hero__grid { grid-template-columns: 1.1fr 1fr; gap: var(--space-7); } }
+    .app-hero__eyebrow {
+      display: inline-block;
+      padding: 0.4rem 0.9rem;
+      background: var(--color-yellow);
+      color: var(--color-navy);
+      border-radius: var(--radius-pill);
+      font-size: var(--fs-caption);
+      font-weight: var(--fw-bold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-3);
+    }
+    .app-hero__title {
+      font-size: clamp(2.25rem, 5vw, 4rem);
+      line-height: var(--lh-tight);
+      margin-bottom: var(--space-3);
+    }
+    .app-hero__title em {
+      font-style: normal;
+      background: linear-gradient(120deg, var(--color-orange), var(--color-purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .app-hero__sub {
+      font-size: var(--fs-body-lg);
+      color: var(--text-muted);
+      max-width: 32rem;
+      margin-bottom: var(--space-5);
+    }
+    .app-hero__ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+    /* ---- Phone mockup (decorative app preview) -------------------------- */
+    .phone-mockup {
+      position: relative;
+      width: 280px;
+      max-width: 100%;
+      margin-inline: auto;
+      aspect-ratio: 9 / 18;
+      background: var(--color-navy);
+      border-radius: 36px;
+      padding: 14px;
+      box-shadow:
+        0 30px 60px rgba(26, 20, 51, 0.28),
+        0 12px 24px rgba(26, 20, 51, 0.18),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.05);
+      animation: phone-float 6s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) { .phone-mockup { animation: none; } }
+    @keyframes phone-float {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50%      { transform: translateY(-12px) rotate(-2deg); }
+    }
+    .phone-mockup::before {
+      /* Notch */
+      content: '';
+      position: absolute;
+      top: 8px; left: 50%;
+      transform: translateX(-50%);
+      width: 80px; height: 18px;
+      background: var(--color-navy);
+      border-radius: 0 0 14px 14px;
+      z-index: 2;
+    }
+    .phone-mockup__screen {
+      width: 100%; height: 100%;
+      background: linear-gradient(160deg, var(--color-cream) 0%, #ffeabf 100%);
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-3);
+      padding: var(--space-5) var(--space-3);
+      position: relative;
+    }
+    .phone-mockup__logo {
+      width: 70%; max-width: 180px; height: auto;
+      filter: drop-shadow(0 8px 24px rgba(26, 20, 51, 0.18));
+    }
+    .phone-mockup__caption {
+      font-family: var(--font-accent);
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      text-align: center;
+      margin: 0;
+    }
+    .phone-mockup__pill {
+      position: absolute;
+      bottom: 16%;
+      padding: 0.4rem 0.85rem;
+      background: var(--color-navy);
+      color: var(--color-cream);
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: var(--fw-semibold);
+      letter-spacing: 0.05em;
+    }
+    /* Floating decorative badges around the phone */
+    .phone-badge {
+      position: absolute;
+      width: 84px; height: 84px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: var(--fw-extrabold);
+      font-size: 0.7rem;
+      text-align: center;
+      line-height: 1.1;
+      box-shadow: 0 12px 28px rgba(26, 20, 51, 0.18);
+      animation: badge-float 5s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) { .phone-badge { animation: none; } }
+    .phone-badge--vision { top: 8%; left: -10%; background: var(--color-teal); color: var(--color-white); animation-delay: -1s; }
+    .phone-badge--academics { bottom: 22%; right: -8%; background: var(--color-purple); color: var(--color-white); animation-delay: -2.5s; width: 90px; height: 90px; }
+    .phone-badge--qr { top: 38%; right: -14%; background: var(--color-yellow); color: var(--color-navy); animation-delay: -3.7s; width: 72px; height: 72px; font-size: 0.65rem; }
+    @keyframes badge-float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-10px); }
+    }
+    .app-hero__visual { position: relative; padding-block: var(--space-5); }
+
+    /* ---- Section: introductory line -------------------------------------- */
+    .app-intro { text-align: center; }
+    .app-intro h2 { max-width: 30rem; margin-inline: auto; }
+    .app-intro p {
+      font-size: var(--fs-body-lg);
+      color: var(--text-muted);
+      max-width: 38rem;
+      margin: var(--space-4) auto 0;
+    }
+
+    /* ---- Five-tab dock --------------------------------------------------- */
+    .dock-tabs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+      margin-top: var(--space-6);
+    }
+    @media (min-width: 768px) {
+      .dock-tabs { grid-template-columns: 1fr 1fr; }
+      .dock-tab--home { grid-column: 1 / -1; }
+    }
+    @media (min-width: 1100px) {
+      .dock-tabs { grid-template-columns: repeat(2, 1fr); }
+      /* keep Home full-width to host the arc; others stay 2-up */
+    }
+
+    .dock-tab {
+      --accent: var(--color-teal);
+      position: relative;
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-card);
+      transition: transform var(--t-base), box-shadow var(--t-base);
+      border-top: 4px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .dock-tab:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); }
+    .dock-tab--vision    { --accent: var(--color-teal); }
+    .dock-tab--academics { --accent: var(--color-purple); }
+    .dock-tab--home      { --accent: var(--color-yellow); }
+    .dock-tab--social    { --accent: var(--color-orange); }
+    .dock-tab--profile   { --accent: var(--color-navy); }
+
+    .dock-tab__icon {
+      width: 56px; height: 56px;
+      background: var(--accent);
+      color: var(--color-white);
+      border-radius: var(--radius-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .dock-tab--home .dock-tab__icon { color: var(--color-navy); }
+    .dock-tab__icon svg { width: 28px; height: 28px; display: block; }
+
+    .dock-tab h3 {
+      margin: 0;
+      color: var(--accent);
+      font-size: 1.4rem;
+    }
+    .dock-tab--home h3 { color: var(--color-navy); }
+    .dock-tab__body { margin: 0; color: var(--text-primary); line-height: 1.55; }
+    .dock-tab__body strong { color: var(--accent); }
+    .dock-tab--home .dock-tab__body strong { color: var(--color-navy); }
+
+    /* Home tab — featured row spans full width with the daily arc inside */
+    .dock-tab--home {
+      background: linear-gradient(180deg, var(--color-white) 0%, #FFFAEB 100%);
+    }
+    .dock-tab--home .dock-tab__lead {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-4);
+      align-items: center;
+    }
+
+    /* Daily-arc visualization inside Home tab */
+    .day-arc {
+      margin-top: var(--space-4);
+      padding: var(--space-4) var(--space-3) var(--space-3);
+      background: var(--color-cream);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(26, 20, 51, 0.06);
+    }
+    .day-arc__title {
+      text-align: center;
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      color: var(--color-navy);
+      margin: 0 0 var(--space-1);
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .day-arc__sub {
+      text-align: center;
+      font-family: var(--font-accent);
+      font-style: italic;
+      color: var(--text-muted);
+      margin: 0 0 var(--space-3);
+      font-size: 0.9rem;
+    }
+    .day-arc svg {
+      width: 100%;
+      height: auto;
+      max-width: 760px;
+      margin-inline: auto;
+      display: block;
+      overflow: visible;
+    }
+    .day-arc__legend {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-3) 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-3);
+      justify-content: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .day-arc__legend li {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .day-arc__legend i {
+      display: inline-block;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ---- Two-module showcase --------------------------------------------- */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+      margin-top: var(--space-6);
+    }
+    @media (min-width: 900px) { .modules-grid { grid-template-columns: 1fr 1fr; gap: var(--space-5); } }
+
+    .module-card {
+      --accent: var(--color-teal);
+      --accent-on-dark: var(--color-white);
+      position: relative;
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-card);
+      border-top: 6px solid var(--accent);
+      transition: transform var(--t-base), box-shadow var(--t-base);
+      overflow: hidden;
+    }
+    .module-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-card-hover); }
+    .module-card::after {
+      /* Subtle accent blob in corner */
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      background: var(--accent);
+      opacity: 0.08;
+      border-radius: 50%;
+      transition: transform 600ms ease-out;
+    }
+    .module-card:hover::after { transform: scale(1.3); }
+    .module-card--vision    { --accent: var(--color-teal); }
+    .module-card--academics { --accent: var(--color-purple); }
+
+    .module-card__tag {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      background: var(--accent);
+      color: var(--color-white);
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: var(--fw-bold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-3);
+    }
+    .module-card__title {
+      color: var(--accent);
+      margin: 0 0 var(--space-2);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+    .module-card__tagline {
+      font-family: var(--font-accent);
+      font-style: italic;
+      color: var(--text-muted);
+      margin: 0 0 var(--space-3);
+      font-size: var(--fs-quote);
+    }
+    .module-card__body { margin-bottom: var(--space-4); color: var(--text-primary); }
+    .module-card__features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-2);
+    }
+    .module-card__features li {
+      position: relative;
+      padding-left: 1.6rem;
+      font-weight: var(--fw-medium);
+    }
+    .module-card__features li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0.55em;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ---- Features grid --------------------------------------------------- */
+    .app-features {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+      margin-top: var(--space-6);
+    }
+    @media (min-width: 600px) { .app-features { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .app-features { grid-template-columns: repeat(3, 1fr); } }
+
+    .feature-card {
+      --tint: var(--color-orange);
+      background: var(--color-white);
+      border-radius: var(--radius-md);
+      padding: var(--space-5);
+      box-shadow: var(--shadow-card);
+      transition: transform var(--t-base), box-shadow var(--t-base), border-color var(--t-base);
+      border-left: 4px solid var(--tint);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); }
+    .feature-card:nth-child(6n+1) { --tint: var(--color-orange); }
+    .feature-card:nth-child(6n+2) { --tint: var(--color-yellow); }
+    .feature-card:nth-child(6n+3) { --tint: var(--color-teal); }
+    .feature-card:nth-child(6n+4) { --tint: var(--color-purple); }
+    .feature-card:nth-child(6n+5) { --tint: var(--color-green); }
+    .feature-card:nth-child(6n+6) { --tint: var(--color-navy); }
+
+    .feature-card__icon {
+      width: 48px; height: 48px;
+      border-radius: var(--radius-md);
+      background: var(--tint);
+      color: var(--color-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .feature-card__icon svg { width: 26px; height: 26px; display: block; }
+    .feature-card:nth-child(6n+2) .feature-card__icon { color: var(--color-navy); }  /* yellow needs dark glyph */
+    .feature-card__title { font-size: 1.15rem; margin: 0; }
+    .feature-card__body  { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+
+    /* ---- Audience split (kids vs parents) ------------------------------- */
+    .audience-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+      margin-top: var(--space-6);
+    }
+    @media (min-width: 900px) { .audience-grid { grid-template-columns: 1fr 1fr; } }
+
+    .audience-card {
+      padding: var(--space-6);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      transition: transform var(--t-base);
+    }
+    .audience-card:hover { transform: translateY(-4px); }
+    .audience-card--kids    { background: var(--color-orange); color: var(--color-white); }
+    .audience-card--parents { background: var(--color-navy);   color: var(--color-cream); }
+    .audience-card h3 {
+      margin: 0 0 var(--space-3);
+      color: inherit;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+    }
+    .audience-card--kids h3    { color: var(--color-white); }
+    .audience-card--parents h3 { color: var(--color-yellow); }
+    .audience-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-3);
+    }
+    .audience-card li {
+      position: relative;
+      padding-left: 2.2rem;
+      font-size: var(--fs-body-lg);
+      line-height: 1.5;
+    }
+    .audience-card li::before {
+      /* CSS-rendered SVG check mark — no emoji font dependency */
+      content: '';
+      position: absolute;
+      left: 0; top: 0.15em;
+      width: 1.5rem; height: 1.5rem;
+      border-radius: 50%;
+      background-color: var(--color-yellow);
+      background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A1433' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+      background-size: 60%;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    /* ---- Privacy promise ------------------------------------------------- */
+    .privacy-points {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+      margin-top: var(--space-5);
+    }
+    @media (min-width: 900px) { .privacy-points { grid-template-columns: repeat(3, 1fr); } }
+    .privacy-point {
+      padding: var(--space-5);
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background var(--t-base), border-color var(--t-base);
+    }
+    .privacy-point:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 210, 0, 0.4);
+    }
+    .privacy-point h4 { color: var(--color-yellow); margin: 0 0 var(--space-2); font-size: 1.15rem; }
+    .privacy-point p  { margin: 0; color: rgba(255, 248, 231, 0.85); font-size: 0.95rem; line-height: 1.5; }
+
+    /* ---- Download section ----------------------------------------------- */
+    .download-section {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      align-items: center;
+      margin-top: var(--space-5);
+    }
+    @media (min-width: 900px) { .download-section { grid-template-columns: 1.2fr 1fr; gap: var(--space-7); } }
+
+    .store-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+    }
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.7rem 1.25rem;
+      min-height: 56px;
+      background: var(--color-navy);
+      color: var(--color-white);
+      border-radius: var(--radius-md);
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      font: inherit;
+      transition: transform var(--t-base), box-shadow var(--t-base);
+      box-shadow: 0 6px 18px rgba(26, 20, 51, 0.18);
+    }
+    .store-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(26, 20, 51, 0.25);
+    }
+    .store-btn svg { width: 26px; height: 26px; flex-shrink: 0; fill: currentColor; }
+    .store-btn__text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1; }
+    .store-btn__text small {
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 2px;
+    }
+    .store-btn__text strong {
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      font-size: 1.05rem;
+    }
+
+    .qr-card {
+      position: relative;
+      background: var(--color-white);
+      border: 3px dashed rgba(26, 20, 51, 0.18);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      text-align: center;
+      cursor: pointer;
+      transition: transform var(--t-base), box-shadow var(--t-base), border-color var(--t-base);
+      box-shadow: var(--shadow-card);
+      max-width: 280px;
+      margin-inline: auto;
+    }
+    .qr-card:hover, .qr-card:focus-visible {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 16px 40px rgba(255, 210, 0, 0.35);
+      border-color: var(--color-yellow);
+      outline: none;
+    }
+    .qr-card__inner {
+      position: relative;
+      width: 100%; aspect-ratio: 1;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--color-cream);
+    }
+    .qr-card__inner::before {
+      /* Subtle pulse ring on hover */
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: inherit;
+      border: 2px solid var(--color-yellow);
+      opacity: 0;
+      transition: opacity var(--t-base);
+      pointer-events: none;
+    }
+    .qr-card:hover .qr-card__inner::before { opacity: 0.55; animation: qr-pulse 1.4s ease-out infinite; }
+    @keyframes qr-pulse {
+      0%   { opacity: 0.55; transform: scale(1); }
+      100% { opacity: 0;    transform: scale(1.08); }
+    }
+    .qr-card__img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .qr-card__caption {
+      font-family: var(--font-heading);
+      font-weight: var(--fw-bold);
+      color: var(--color-navy);
+      margin: var(--space-3) 0 0;
+      font-size: 1rem;
+    }
+    .qr-card__sub {
+      font-family: var(--font-accent);
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin: 0.25rem 0 0;
+    }
+
+    /* ---- Final CTA ------------------------------------------------------- */
+    .app-final-cta { text-align: center; }
+    .app-final-cta h2 { max-width: 32rem; margin-inline: auto; }
+  </style>
+
+  <script defer src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/firebase-init.js" type="module"></script>
+
+  <script>
+    // Reveal-on-scroll: small inline script keeps the page self-contained.
+    document.addEventListener('DOMContentLoaded', function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        els.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    });
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container site-header__inner">
+      <a href="/" class="site-header__logo" aria-label="Laarish home"><img src="/assets/img/logo-laarish.png" alt="Laarish" class="site-logo-img" width="1536" height="1024"></a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" data-nav-link="home" href="/">Home</a></li>
+          <li><a class="site-nav__link" data-nav-link="app" href="/app">App</a></li>
+          <li><a class="site-nav__link" data-nav-link="programs" href="/programs">Our Programs</a></li>
+          <li><a class="site-nav__link" data-nav-link="about" href="/about">About Us</a></li>
+          <li><a class="site-nav__link" data-nav-link="contact" href="/contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="site-header__ctas">
+        <a class="btn btn--primary" href="/shop">Explore Kits</a>
+      </div>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+      <ul class="mobile-nav__list">
+        <li><a class="mobile-nav__link" href="/">Home</a></li>
+        <li><a class="mobile-nav__link" href="/app">App</a></li>
+        <li><a class="mobile-nav__link" href="/programs">Our Programs</a></li>
+        <li><a class="mobile-nav__link" href="/about">About Us</a></li>
+        <li><a class="mobile-nav__link" href="/contact">Contact</a></li>
+      </ul>
+      <div class="mobile-nav__ctas">
+        <a class="btn btn--primary btn--block" href="/shop">Explore Kits</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============== Hero ============== -->
+    <section class="app-hero">
+      <div class="container">
+        <div class="app-hero__grid">
+          <div class="reveal">
+            <span class="app-hero__eyebrow">The Laarish App</span>
+            <h1 class="app-hero__title">Where every kit becomes <em>an adventure</em>.</h1>
+            <p class="app-hero__sub">Scan, explore, build, reflect. The Laarish app guides children through real-world profession journeys and school subjects with AI mentors made for kids — privacy-first, ad-free, parent-approved.</p>
+            <div class="app-hero__ctas">
+              <button class="btn btn--primary btn--lg js-coming-soon" type="button">Get the App</button>
+              <a class="btn btn--ghost btn--lg" href="#download">See how to install</a>
+            </div>
+          </div>
+          <div class="app-hero__visual reveal">
+            <div class="phone-mockup" aria-hidden="true">
+              <div class="phone-mockup__screen">
+                <img class="phone-mockup__logo" src="/assets/img/logo-laarish.png" alt="">
+                <p class="phone-mockup__caption">Play that quietly builds their future.</p>
+                <span class="phone-mockup__pill">Tap to begin</span>
+              </div>
+              <span class="phone-badge phone-badge--vision">VISION<br>DISCOVERY</span>
+              <span class="phone-badge phone-badge--academics">LAARISH<br>LEARNING</span>
+              <span class="phone-badge phone-badge--qr">SCAN<br>KIT QR</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== Intro ============== -->
+    <section class="section section--white">
+      <div class="container app-intro reveal">
+        <h2>One app. Two ways to grow.</h2>
+        <p>Laarish brings two complementary worlds into a single, child-safe mobile experience — discovery through doing, and academics through experience. Every interaction is designed for children, reviewed by parents, and free of behavioural tracking or targeted ads.</p>
+      </div>
+    </section>
+
+    <!-- ============== Five-tab dock overview ============== -->
+    <section class="section section--cream">
+      <div class="container">
+        <div class="reveal" style="text-align: center; max-width: 38rem; margin-inline: auto;">
+          <h2>Five tabs, one daily rhythm</h2>
+          <p style="font-size: var(--fs-body-lg); color: var(--text-muted);">A simple bottom dock organises the entire app. Each tab is a focused world your child can step into — and step out of, when their day is done.</p>
+        </div>
+
+        <div class="dock-tabs">
+
+          <article class="dock-tab dock-tab--vision reveal">
+            <div class="dock-tab__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88"/>
+              </svg>
+            </div>
+            <h3>Vision Discovery</h3>
+            <p class="dock-tab__body">Profession journeys with AI mentors. Activate any Laarish kit with a QR scan and step into the world of an architect, an agriculturist, an engineer.</p>
+          </article>
+
+          <article class="dock-tab dock-tab--academics reveal">
+            <div class="dock-tab__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </div>
+            <h3>Academics</h3>
+            <p class="dock-tab__body">Real school subjects taught experientially. Pick your class and board (CBSE, ICSE, state) — lessons map to the actual curriculum your child studies.</p>
+          </article>
+
+          <!-- HOME TAB — full-width feature card with the daily arc visualization -->
+          <article class="dock-tab dock-tab--home reveal">
+            <div class="dock-tab__lead">
+              <div class="dock-tab__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                  <polyline points="9 22 9 12 15 12 15 22"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Home</h3>
+                <p class="dock-tab__body">The dashboard that ties everything together — your child's <strong>Vision</strong>, <strong>Mission</strong>, <strong>Goals</strong>, <strong>Milestones</strong>, and most distinctively, a <strong>daily arc</strong> that lays out the whole day from sunrise to sleep.</p>
+              </div>
+            </div>
+
+            <div class="day-arc">
+              <p class="day-arc__title">Today's Daily Arc</p>
+              <p class="day-arc__sub">Each activity sits at its real time on the curve — sunrise on the left, night on the right.</p>
+
+              <svg viewBox="0 0 480 300" aria-hidden="true">
+                <defs>
+                  <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%"   stop-color="#FF6B2B"/>
+                    <stop offset="35%"  stop-color="#FFD200"/>
+                    <stop offset="65%"  stop-color="#00C9A7"/>
+                    <stop offset="100%" stop-color="#1A1433"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Soft shadow track -->
+                <path d="M 40 240 A 200 200 0 0 1 440 240"
+                      stroke="rgba(26,20,51,0.06)" stroke-width="14" fill="none" stroke-linecap="round"/>
+                <!-- Day-progression gradient arc -->
+                <path d="M 40 240 A 200 200 0 0 1 440 240"
+                      stroke="url(#arcGrad)" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+                <!-- 10 timeline markers -->
+                <g font-family="Poppins, sans-serif" font-size="11" font-weight="600" fill="#1A1433">
+                  <g><circle cx="40"  cy="240" r="6" fill="#FF6B2B" stroke="#FFF8E7" stroke-width="3"/><text x="40"  y="268" text-anchor="middle">Wakeup</text></g>
+                  <g><circle cx="52"  cy="172" r="6" fill="#FF6B2B" stroke="#FFF8E7" stroke-width="3"/><text x="52"  y="158" text-anchor="middle">Exercise</text></g>
+                  <g><circle cx="86"  cy="112" r="6" fill="#FFD200" stroke="#FFF8E7" stroke-width="3"/><text x="86"  y="98"  text-anchor="middle">Breakfast</text></g>
+                  <g><circle cx="140" cy="66"  r="6" fill="#FFD200" stroke="#FFF8E7" stroke-width="3"/><text x="140" y="52"  text-anchor="middle">School</text></g>
+                  <g><circle cx="206" cy="44"  r="6" fill="#00C9A7" stroke="#FFF8E7" stroke-width="3"/><text x="206" y="30"  text-anchor="middle">Maths</text></g>
+                  <g><circle cx="274" cy="44"  r="6" fill="#00C9A7" stroke="#FFF8E7" stroke-width="3"/><text x="274" y="30"  text-anchor="middle">Science</text></g>
+                  <g><circle cx="340" cy="66"  r="6" fill="#9B7FE8" stroke="#FFF8E7" stroke-width="3"/><text x="340" y="52"  text-anchor="middle">Lunch</text></g>
+                  <g><circle cx="394" cy="112" r="6" fill="#9B7FE8" stroke="#FFF8E7" stroke-width="3"/><text x="394" y="98"  text-anchor="middle">Study</text></g>
+                  <g><circle cx="428" cy="172" r="6" fill="#1A1433" stroke="#FFF8E7" stroke-width="3"/><text x="428" y="158" text-anchor="middle">Break</text></g>
+                  <g><circle cx="440" cy="240" r="6" fill="#1A1433" stroke="#FFF8E7" stroke-width="3"/><text x="440" y="268" text-anchor="middle">Sleep</text></g>
+                </g>
+              </svg>
+
+              <ul class="day-arc__legend">
+                <li><i style="background:#FF6B2B"></i>Morning</li>
+                <li><i style="background:#FFD200"></i>School hours</li>
+                <li><i style="background:#00C9A7"></i>Afternoon</li>
+                <li><i style="background:#9B7FE8"></i>Evening</li>
+                <li><i style="background:#1A1433"></i>Wind-down</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="dock-tab dock-tab--social reveal">
+            <div class="dock-tab__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+            </div>
+            <h3>Social</h3>
+            <p class="dock-tab__body">A safe community of young learners. Share story videos, follow other kids' journeys, and celebrate badges together — every share is parent-gated.</p>
+          </article>
+
+          <article class="dock-tab dock-tab--profile reveal">
+            <div class="dock-tab__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+                <circle cx="20" cy="6" r="2.5" fill="currentColor" opacity="0.25" stroke="none"/>
+                <path d="M19.5 5.5l1 1 2-2" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <h3>Profile</h3>
+            <p class="dock-tab__body">The full settings panel. Parental controls, consent management, privacy preferences, language and accessibility options, and the complete progress story your child has built.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== Two modules ============== -->
+    <section class="section section--cream">
+      <div class="container">
+        <h2 style="text-align: center;" class="reveal">What's inside the app</h2>
+
+        <div class="modules-grid">
+          <article class="module-card module-card--vision reveal">
+            <span class="module-card__tag">Module 1</span>
+            <h3 class="module-card__title">Vision Discovery</h3>
+            <p class="module-card__tagline">"Every kit is a doorway to a future self."</p>
+            <p class="module-card__body">Activate any Laarish kit with a QR scan. A dedicated AI mentor — Architect, Agriculturist, ElectroTechnician, and more — walks your child through real-world missions with hands-on tasks, voice and photo journals, and emotional reflection. Each journey ends with a celebration: a personalised story video and a completion certificate.</p>
+            <ul class="module-card__features">
+              <li>QR-scan kit activation</li>
+              <li>Dedicated AI mentor per profession</li>
+              <li>Step-by-step hands-on missions</li>
+              <li>Photo, video, and voice journals</li>
+              <li>Auto-generated story video</li>
+              <li>Skill badges and certificates</li>
+              <li>Domain financial-literacy game</li>
+              <li>Pan-India domain competitions</li>
+            </ul>
+          </article>
+
+          <article class="module-card module-card--academics reveal">
+            <span class="module-card__tag">Module 2</span>
+            <h3 class="module-card__title">Laarish Learning</h3>
+            <p class="module-card__tagline">"School subjects, taught experientially."</p>
+            <p class="module-card__body">Pick your child's class and board — CBSE, ICSE, state boards — and the app maps the school curriculum exactly. Each lesson is taught by a subject-specific AI avatar using the Laarish framework: Curiosity → Reality → Visualization → Mechanism → Interaction → Retrieval → Application. Pinpoint doubts get pinpoint answers.</p>
+            <ul class="module-card__features">
+              <li>Syllabus-aware (class + board)</li>
+              <li>Subject → Category → Lesson tree</li>
+              <li>Lesson-specific AI avatars</li>
+              <li>Micro-fragment doubt retrieval</li>
+              <li>"Prepare for Test" AI tutor</li>
+              <li>Camera-based answer checking</li>
+              <li>Parent updates on focus areas</li>
+              <li>Accessible, reduced-motion friendly</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== Feature highlights grid ============== -->
+    <section class="section section--white" id="features">
+      <div class="container">
+        <div class="reveal" style="text-align: center;">
+          <h2>The mechanics that make it different</h2>
+          <p style="max-width: 38rem; margin-inline: auto; color: var(--text-muted);">Every element of the app is designed to keep children engaged with the real world, not addicted to a screen.</p>
+        </div>
+
+        <div class="app-features">
+          <article class="feature-card reveal">
+            <span class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <path d="M14 14h3v3h-3zM18 14h3M14 18v3M18 21h3M21 17v4"/>
+              </svg>
+            </span>
+            <h3 class="feature-card__title">QR-activated</h3>
+            <p class="feature-card__body">Every kit ships with a QR. One scan — the app knows the kit, the age band, and the right journey to begin.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <span class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/>
+                <path d="M19 14l.6 1.4L21 16l-1.4.6L19 18l-.6-1.4L17 16l1.4-.6z"/>
+                <path d="M5 17l.6 1.4L7 19l-1.4.6L5 21l-.6-1.4L3 19l1.4-.6z"/>
+              </svg>
+            </span>
+            <h3 class="feature-card__title">Mentors who teach</h3>
+            <p class="feature-card__body">Each profession has its own AI mentor. Each school subject has its own AI avatar. They guide, don't lecture.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <span class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.121 2.121 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.77 3.77z"/>
+              </svg>
+            </span>
+            <h3 class="feature-card__title">Hands-on missions</h3>
+            <p class="feature-card__body">Plant a seed. Build a circuit. Frame a wall. The app walks alongside while the child does the actual work.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <span class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                <line x1="9" y1="7" x2="15" y2="7"/>
+                <line x1="9" y1="11" x2="15" y2="11"/>
+              </svg>
+            </span>
+            <h3 class="feature-card__title">Reflect &amp; journal</h3>
+            <p class="feature-card__body">Voice notes, photos, drawings, and structured prompts capture the "what I learned" — privately by default.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <span class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+                <line x1="7" y1="2" x2="7" y2="22"/>
+                <line x1="17" y1="2" x2="17" y2="22"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <line x1="2" y1="7" x2="7" y2="7"/>
+                <line x1="2" y1="17" x2="7" y2="17"/>
+                <line x1="17" y1="17" x2="22" y2="17"/>
+                <line x1="17" y1="7" x2="22" y2="7"/>
+              </svg>
+            </span>
+            <h3 class="feature-card__title">Story videos</h3>
+            <p class="feature-card__body">Every journey ends with a personalised story video — the kind a parent saves forever.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <span class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6"/>
+                <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/>
+              </svg>
+            </span>
+            <h3 class="feature-card__title">Badges &amp; certificates</h3>
+            <p class="feature-card__body">Effort gets recognised. Children earn skill badges, completion certificates, and entry into pan-India competitions.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <span class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+            </span>
+            <h3 class="feature-card__title">Real syllabus</h3>
+            <p class="feature-card__body">CBSE, ICSE, state boards — pick a class and the app aligns to the actual curriculum your child studies in school.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <span class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </span>
+            <h3 class="feature-card__title">Prepare for Test</h3>
+            <p class="feature-card__body">An AI tutor diagnoses gaps, generates practice papers, and grades hand-written answers using your phone's camera.</p>
+          </article>
+
+          <article class="feature-card reveal">
+            <span class="feature-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </span>
+            <h3 class="feature-card__title">Parent dashboard</h3>
+            <p class="feature-card__body">Weekly summaries, "attention required" alerts, and full control over what gets shared. No surveillance.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== For Kids / For Parents ============== -->
+    <section class="section section--cream">
+      <div class="container">
+        <div class="reveal" style="text-align: center;">
+          <h2>Made for both sides of the journey</h2>
+        </div>
+
+        <div class="audience-grid">
+          <article class="audience-card audience-card--kids reveal">
+            <h3>For kids</h3>
+            <ul>
+              <li>Adventure stories you actually live, not just read</li>
+              <li>An AI friend who answers your "why?"</li>
+              <li>Real evidence of what you built</li>
+              <li>Badges and certificates that say "you did it"</li>
+              <li>Compete with kids across India</li>
+            </ul>
+          </article>
+
+          <article class="audience-card audience-card--parents reveal">
+            <h3>For parents</h3>
+            <ul>
+              <li>Verifiable parental consent up front</li>
+              <li>You control sharing and exports</li>
+              <li>Weekly progress summaries — not surveillance</li>
+              <li>"Attention required" alerts when your child is stuck</li>
+              <li>Story videos worth saving forever</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== Privacy promise ============== -->
+    <section class="section section--navy">
+      <div class="container">
+        <div class="reveal" style="max-width: 40rem;">
+          <h2 style="color: var(--color-yellow);">Built for children. Designed with their safety first.</h2>
+          <p style="color: rgba(255, 248, 231, 0.85); font-size: var(--fs-body-lg);">The Laarish app is built around India's Digital Personal Data Protection Act, 2023 — the children's data protections aren't an add-on, they're the foundation.</p>
+        </div>
+
+        <div class="privacy-points">
+          <article class="privacy-point reveal">
+            <h4>No tracking, ever</h4>
+            <p>We don't profile children. No behavioural monitoring. No targeted advertising. Period.</p>
+          </article>
+          <article class="privacy-point reveal">
+            <h4>Verifiable parent consent</h4>
+            <p>Parents activate every account before any of their child's data is processed.</p>
+          </article>
+          <article class="privacy-point reveal">
+            <h4>Private by default</h4>
+            <p>Reflections, photos, and journals are kept private. Sharing only happens when a parent says yes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== Download ============== -->
+    <section class="section section--cream" id="download">
+      <div class="container">
+        <div class="download-section">
+          <div class="reveal">
+            <h2>Get the Laarish app</h2>
+            <p style="font-size: var(--fs-body-lg); color: var(--text-muted); max-width: 32rem;">Coming soon to Android and iOS. Scan the QR or tap a store badge to be the first to know when it launches.</p>
+
+            <div class="store-buttons">
+              <button class="store-btn js-coming-soon" type="button" aria-label="Get on Google Play (coming soon)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zM14.51 12.717l2.766 2.766-11.453 6.516 8.687-9.282zM18.45 11.27l3.067 1.747a1 1 0 0 1 0 1.74l-3.067 1.747-3.062-3.467 3.062-3.767zM5.823 1.95l11.453 6.526-2.766 2.766L5.823 1.95z"/></svg>
+                <span class="store-btn__text">
+                  <small>GET IT ON</small>
+                  <strong>Google Play</strong>
+                </span>
+              </button>
+
+              <button class="store-btn js-coming-soon" type="button" aria-label="Download on the App Store (coming soon)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+                <span class="store-btn__text">
+                  <small>Download on the</small>
+                  <strong>App Store</strong>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <div class="qr-card js-coming-soon" role="button" tabindex="0" aria-label="Scan to install the Laarish app (coming soon)">
+              <div class="qr-card__inner">
+                <img class="qr-card__img" src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=https%3A%2F%2Flaarish.com%2Fapp&color=1A1433&bgcolor=FFF8E7&qzone=1" alt="QR code for the Laarish app" width="240" height="240" loading="lazy">
+              </div>
+              <p class="qr-card__caption">Scan to install</p>
+              <p class="qr-card__sub">Or tap to learn more</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== Final CTA ============== -->
+    <section class="section section--white">
+      <div class="container app-final-cta reveal">
+        <h2>Be among the first to try Laarish on mobile.</h2>
+        <p style="color: var(--text-muted); max-width: 32rem; margin: var(--space-3) auto var(--space-5);">When the app launches, kit owners get first access. Reach out and we'll keep you in the loop.</p>
+        <a class="btn btn--primary btn--lg" href="/contact">Get in touch</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div class="site-footer__col">
+          <img src="/assets/img/logo-laarish.png" alt="Laarish" class="site-footer__logo" width="1536" height="1024">
+          <p class="accent" style="color: var(--color-white);">Play that quietly builds their future.</p>
+        </div>
+        <div class="site-footer__col">
+          <h4>Sitemap</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/app">App</a></li>
+            <li><a href="/programs">Our Programs</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:info@laarish.com">info@laarish.com</a></li>
+            <li><a href="tel:+918660371431">+91 86603 71431</a></li>
+            <li>#103, 1st Floor, Sri Ram Luxor Apartments,<br>Kannur, Bengaluru, Karnataka 562149, India</li>
+            <li style="font-size: var(--fs-caption); opacity: 0.75; margin-top: var(--space-2);">GST: 29AAMFL4078K1ZM</li>
+          </ul>
+        </div>
+        <div class="site-footer__col">
+          <h4>Ecosystem</h4>
+          <ul>
+            <li><a href="/shop">Shop</a></li>
+            <li><a href="https://app.laarish.com">Vision Discovery App</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>&copy; <span data-year>2026</span> Laarish Experiential Toys LLP · Bengaluru, India</span>
+        <span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
