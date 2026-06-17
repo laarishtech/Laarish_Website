@@ -70,6 +70,15 @@
   box-shadow: 0 6px 24px rgba(26, 20, 51, 0.08);
   border-bottom-color: rgba(26, 20, 51, 0.06);
 }
+/* When the mobile menu is open, header goes solid cream so nothing shows
+   through (blurred header over scrolling content looks blurry/transparent). */
+body.nav-open .site-header,
+body.nav-open .site-header.is-scrolled {
+  background-color: var(--color-cream);
+  -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+  border-bottom-color: rgba(26, 20, 51, 0.08);
+}
 .site-header__inner {
   display: flex;
   align-items: center;
@@ -119,6 +128,7 @@
   padding: 0.55rem 1rem;
   border-radius: var(--radius-pill);
   border-bottom: 0;
+  white-space: nowrap;
   transition: background-color 200ms ease, color 200ms ease;
 }
 .site-nav__link:hover {
@@ -190,21 +200,36 @@ body.nav-open .nav-toggle__bars::after  { transform: translateY(-7px) rotate(-45
   .site-nav { display: block; margin-left: auto; }
   .site-header__ctas { display: inline-flex; margin-left: var(--space-3); }
 }
+/* Tight breakpoint (1024–1180px): shrink padding so 5 links + CTA + logo all
+   fit on one row without wrapping. */
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .site-header__inner { gap: var(--space-2); }
+  .site-nav__list { gap: 0.1rem; }
+  .site-nav__link { padding: 0.5rem 0.7rem; font-size: 0.9rem; }
+  .site-header__ctas .btn { padding: 0.55rem 1rem; font-size: 0.9rem; }
+  .site-logo-img { height: 48px; }
+}
 
-/* Mobile nav overlay */
+/* Mobile nav overlay — fully opaque so menu items are clearly readable */
 .mobile-nav {
   position: fixed;
   inset: var(--header-height) 0 0 0;
-  background: var(--color-cream);
+  background-color: var(--color-cream);     /* solid, NOT translucent */
   padding: var(--space-6) var(--container-pad) var(--space-5);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
   transform: translateX(100%);
   transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: 90;
+  z-index: 95;                              /* sits above page content but below header */
   visibility: hidden;
+  overflow-y: auto;
+  /* Lock the page beneath from scrolling sideways through the overlay */
+  overscroll-behavior: contain;
 }
+/* While the menu is open, lock background page scroll so the overlay can't
+   leak the page content behind a translucent header. */
+body.nav-open { overflow: hidden; }
 body.nav-open .mobile-nav { transform: translateX(0); visibility: visible; }
 .mobile-nav__list {
   list-style: none;
@@ -315,39 +340,109 @@ body.nav-open .mobile-nav { transform: translateX(0); visibility: visible; }
   .journey-visual__track { grid-auto-columns: 90%; }
 }
 
-/* 5.5 Pillar Card --------------------------------------------------------- */
-.pillars {
+/* 5.5 Combined pillar card — Vision Discovery + Experiential Kits in one card */
+.pillar-combo {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-4);
-  max-width: 860px;
+  align-items: stretch;
+  max-width: 920px;
   margin-inline: auto;
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  position: relative;
+  transition: box-shadow var(--t-base), transform var(--t-base);
 }
-@media (min-width: 768px) {
-  .pillars { grid-template-columns: repeat(2, 1fr); }
-}
-.pillar-card {
+.pillar-combo:hover { box-shadow: var(--shadow-card-hover); }
+
+.pillar-combo__half {
+  --accent: var(--color-teal);
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  align-items: flex-start;
+  gap: var(--space-2);
   padding: var(--space-5);
-  border-radius: var(--radius-md);
   text-decoration: none;
-  transition: transform var(--t-base), box-shadow var(--t-base);
-  box-shadow: var(--shadow-card);
+  color: inherit;
+  border-bottom: 0;
+  position: relative;
+  transition: background-color var(--t-base);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(0, 201, 167, 0.08), transparent 55%),
+    var(--color-white);
 }
-/* color: inherit prevents the global a:hover teal rule from making text
-   invisible on coloured cards (e.g. teal-on-teal) */
-.pillar-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); color: inherit; }
-.pillar-card--vision    { background: var(--color-teal);   color: var(--color-white); }
-.pillar-card--vision:hover { color: var(--color-yellow); }
-.pillar-card--kits      { background: var(--color-yellow); color: var(--color-navy);  }
-.pillar-card__title { font-family: var(--font-heading); font-weight: var(--fw-extrabold); font-size: 1.5rem; margin: 0; }
-.pillar-card__desc  { margin: 0; }
-.pillar-card__cta   { margin-top: auto; font-weight: var(--fw-semibold); text-decoration: underline; }
+.pillar-combo__half:hover { color: inherit; }
+.pillar-combo__half:focus-visible { outline-offset: -3px; }
 
-/* Inherit color for headings inside pillars */
-.pillar-card * { color: inherit; }
+.pillar-combo__half--kits {
+  --accent: var(--color-yellow);
+  background:
+    radial-gradient(circle at 0% 100%, rgba(255, 210, 0, 0.18), transparent 55%),
+    var(--color-white);
+}
+
+.pillar-combo__badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--color-navy);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-1);
+}
+.pillar-combo__half--vision .pillar-combo__badge {
+  color: var(--color-white);
+}
+
+.pillar-combo__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: var(--fw-extrabold);
+  font-size: 1.5rem;
+  color: var(--color-navy);
+}
+.pillar-combo__desc {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+.pillar-combo__cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-top: var(--space-3);
+  font-weight: var(--fw-semibold);
+  color: var(--color-navy);
+  text-decoration: none;
+  border-bottom: 0;
+}
+.pillar-combo__cta svg { transition: transform var(--t-base); }
+.pillar-combo__half:hover .pillar-combo__cta svg { transform: translateX(4px); }
+
+/* Divider — horizontal line on mobile, vertical on desktop */
+.pillar-combo__divider {
+  background: var(--border-soft);
+  align-self: stretch;
+  width: 100%;
+  height: 1px;
+}
+
+@media (min-width: 768px) {
+  .pillar-combo {
+    grid-template-columns: 1fr 1px 1fr;
+  }
+  .pillar-combo__divider {
+    width: 1px;
+    height: auto;
+  }
+  .pillar-combo__half { padding: var(--space-6); gap: var(--space-3); }
+  .pillar-combo__title { font-size: 1.65rem; }
+}
 
 /* 5.6 Problem Card -------------------------------------------------------- */
 .problems {
@@ -496,7 +591,7 @@ body.nav-open .mobile-nav { transform: translateX(0); visibility: visible; }
   gap: var(--space-5);
 }
 @media (min-width: 768px) {
-  .site-footer__grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+  .site-footer__grid { grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr; }
 }
 .site-footer__logo {
   width: auto;
@@ -523,87 +618,41 @@ body.nav-open .mobile-nav { transform: translateX(0); visibility: visible; }
   justify-content: space-between;
 }
 
-/* Hero (Home) ------------------------------------------------------------- */
-.hero {
-  position: relative;
-  padding-block: var(--space-7);
-  overflow: hidden;
-}
-@media (min-width: 768px) { .hero { padding-block: var(--space-8); } }
-.hero__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-5);
-  align-items: center;
-  position: relative;
-  z-index: 1;
-}
-@media (min-width: 1024px) {
-  .hero__grid { grid-template-columns: 1.1fr 1fr; gap: var(--space-7); }
-}
-.hero__eyebrow {
-  display: inline-block;
-  font-size: var(--fs-caption);
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-teal);
-  margin-bottom: var(--space-3);
-}
-.hero__title { margin-bottom: var(--space-4); }
-.hero__sub {
-  font-size: var(--fs-body-lg);
-  color: var(--text-muted);
-  margin-bottom: var(--space-5);
-  max-width: 36rem;
-}
-.hero__ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-.hero__visual {
-  position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  background: var(--color-white);
-  box-shadow: var(--shadow-card);
-}
-.hero__visual img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Logo variant — transparent card, drop-shadow follows the PNG shape */
-.hero__visual--logo {
-  background: transparent;
-  overflow: visible;
-  box-shadow: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  aspect-ratio: 3 / 2;
-}
-.hero__visual--logo img {
-  object-fit: contain;
-  filter: drop-shadow(0 20px 44px rgba(26, 20, 51, 0.18));
-  border-radius: 0;
-}
-
 /* Trust block ------------------------------------------------------------ */
 .trust {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-3);
-  text-align: center;
   font-weight: var(--fw-medium);
 }
 @media (min-width: 768px) { .trust { grid-template-columns: repeat(4, 1fr); } }
 .trust__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: left;
   padding: var(--space-3);
   border-radius: var(--radius-md);
   background: var(--color-white);
+  border-left: 4px solid var(--color-teal, #00C9A7);
   box-shadow: var(--shadow-card);
 }
+.trust__icon {
+  font-size: 1.4rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* Programs "What's included" chips --------------------------------------- */
+.included-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+@media (min-width: 768px) { .included-grid { grid-template-columns: 1fr 1fr; } }
 
 /* Coming Soon modal ------------------------------------------------------- */
 #coming-soon-modal {

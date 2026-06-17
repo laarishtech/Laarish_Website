@@ -1,0 +1,22 @@
+{
+  "name": "laarish-functions",
+  "description": "Laarish — Cloud Functions backend (Razorpay payments + orders).",
+  "version": "1.0.0",
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "lint": "echo 'no lint configured'",
+    "serve": "firebase emulators:start --only functions,firestore",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.3.0",
+    "firebase-functions": "^5.0.1",
+    "nodemailer": "^6.10.1",
+    "razorpay": "^2.9.4"
+  }
+}

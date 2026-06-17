@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(/Users/sulaimaan/.nvm/versions/node/v24.13.1/bin/firebase deploy *)",
+      "Bash(python3 -m json.tool /Users/sulaimaan/Documents/Laarish_Website/firebase.json)"
+    ]
+  }
+}

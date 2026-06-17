@@ -150,6 +150,57 @@
   line-height: 1.4;
 }
 
+/* ---- Stage CTA button (sits below the caption) -------------------------- */
+/* Two variants:
+   .journey-stage__cta--shop  — Dreamers (live products): bright yellow CTA
+   .journey-stage__cta--soon  — Toddlers / Mini Makers / Inventors / Legends:
+                                subtle outline + opens the Coming Soon modal
+   (the JS hook is `.js-coming-soon`, wired in main.js)
+*/
+.journey-stage__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-top: var(--space-3);
+  padding: 0.5rem 0.95rem;
+  font-family: var(--font-body);
+  font-weight: var(--fw-semibold);
+  font-size: 0.82rem;
+  line-height: 1;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  border-bottom: 0;
+  white-space: nowrap;
+  transition: transform var(--t-base), background-color var(--t-base), box-shadow var(--t-base), border-color var(--t-base);
+}
+.journey-stage__cta:hover { transform: translateY(-2px); }
+.journey-stage__cta:focus-visible { outline-offset: 2px; }
+
+.journey-stage__cta--shop {
+  background: var(--color-yellow);
+  color: var(--color-navy);
+  box-shadow: 0 4px 12px rgba(255, 210, 0, 0.45);
+}
+.journey-stage__cta--shop:hover {
+  background: var(--color-yellow-700);
+  color: var(--color-navy);
+  box-shadow: 0 6px 16px rgba(255, 210, 0, 0.55);
+}
+
+.journey-stage__cta--soon {
+  background: transparent;
+  color: var(--text-muted);
+  border-color: rgba(26, 20, 51, 0.15);
+}
+.journey-stage__cta--soon:hover {
+  background: rgba(26, 20, 51, 0.05);
+  color: var(--color-navy);
+  border-color: rgba(26, 20, 51, 0.3);
+}
+
 /* Expanded details (revealed on hover/focus/expanded) */
 .journey-stage__details {
   display: grid;
@@ -208,17 +259,17 @@
 .connector-dotted {
   fill: none;
   stroke: var(--color-purple);
-  stroke-width: 2.5;
-  stroke-dasharray: 2.5 9;
+  stroke-width: 3;
+  stroke-dasharray: 3 10;
   stroke-linecap: round;
-  opacity: 0.55;
+  opacity: 0.7;
 }
-/* The cream "cover" stroke that hides the dotted path until it wipes off.
-   d, dasharray and dashoffset are set per-instance by JS. */
+/* Cream cover stroke — hides the dotted path until JS wipes it off
+   sequentially, so each segment "draws" from one blob to the next. */
 .connector-cover {
   fill: none;
   stroke: var(--color-cream);
-  stroke-width: 7;
+  stroke-width: 8;
   stroke-linecap: round;
   transition: stroke-dashoffset 700ms ease-out;
 }
@@ -230,49 +281,82 @@
 }
 .journey-deck__cta a { font-weight: var(--fw-semibold); }
 
-/* ---- Tablet / mobile: stack vertically with alternating side-shift ------ */
+/* ---- Tablet / mobile: VERTICAL CONNECTED JOURNEY ---------------------------
+   Brief: on mobile the journey becomes a vertical path of smaller blobs that
+   alternate left/right side. journey.js auto-detects the dominant axis
+   between adjacent blob centers and draws a vertical S-curve dotted path
+   between them, so the connector visually weaves between sides like a road.
+   No horizontal scrolling — the entire deck flows down the page.
+--------------------------------------------------------------------------- */
 @media (max-width: 900px) {
-  .journey-deck__board {
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-5);
-    align-items: center;
-    padding-block: var(--space-3);
+  /* Container at normal width — title + CTA visible naturally */
+  .journey-deck--horizontal .container {
+    max-width: var(--container-max);
+    width: 100%;
+    padding-inline: var(--container-pad);
   }
-  .journey-stage,
-  .journey-stage--toddlers,
-  .journey-stage--dream-makers,
-  .journey-stage--mini-makers,
-  .journey-stage--inventors,
-  .journey-stage--legends {
-    position: static;
-    top: auto;
-    left: auto;
-    right: auto;
-  }
-  .journey-stage--dream-makers,
-  .journey-stage--inventors { align-self: flex-end; }
-  .journey-stage--toddlers,
-  .journey-stage--mini-makers,
-  .journey-stage--legends   { align-self: flex-start; }
 
-  .journey-deck__connectors { display: none; }
-  .journey-deck__board::before {
-    content: '';
+  /* Board: tall column, no scrolling, holds 5 stacked stages */
+  .journey-deck--horizontal .journey-deck__board {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 1080px;
+    max-width: 480px;
+    margin-inline: auto;
+    overflow: visible;
+    /* Reset any horizontal-scroll legacy */
+    -webkit-mask-image: none;
+            mask-image: none;
+    scroll-snap-type: none;
+    touch-action: auto;
+  }
+  /* Kill the old horizontal-scroll spacer pseudo */
+  .journey-deck--horizontal .journey-deck__board::after { content: none; }
+
+  /* Stages: smaller blobs, alternating left/right with a vertical stride */
+  .journey-deck--horizontal .journey-stage {
     position: absolute;
-    left: 50%;
-    top: 0;
-    bottom: 0;
-    width: 0;
-    border-left: 2px dashed var(--color-purple);
-    opacity: 0.35;
-    transform: translateX(-50%);
-    z-index: 0;
+    width: 180px;
+    scroll-snap-align: none;
+    text-align: center;
+  }
+  .journey-deck--horizontal .journey-stage__blob {
+    width: 130px;
+    height: 130px;
+  }
+  .journey-deck--horizontal .journey-stage__caption { max-width: 180px; }
+
+  /* L → R → L → R → L vertical zigzag (with room for CTA button under each card) */
+  .journey-deck--horizontal .journey-stage--toddlers     { top:    0;   left:  0;   right: auto; bottom: auto; }
+  .journey-deck--horizontal .journey-stage--dream-makers { top:  210px; left: auto; right:  0;   bottom: auto; }
+  .journey-deck--horizontal .journey-stage--mini-makers  { top:  420px; left:  0;   right: auto; bottom: auto; }
+  .journey-deck--horizontal .journey-stage--inventors    { top:  630px; left: auto; right:  0;   bottom: auto; }
+  .journey-deck--horizontal .journey-stage--legends      { top:  840px; left:  0;   right: auto; bottom: auto; }
+
+  /* Connectors fill the board (full width, full height) */
+  .journey-deck--horizontal .journey-deck__connectors {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
   }
 }
+
+/* Phones — smaller stage width + tighter vertical stride (CTA button included) */
 @media (max-width: 480px) {
-  .journey-stage__blob { width: 100px; height: 100px; }
+  .journey-deck--horizontal .journey-deck__board { height: 880px; max-width: 320px; }
+  .journey-deck--horizontal .journey-stage       { width: 140px; }
+  .journey-deck--horizontal .journey-stage__blob { width: 92px; height: 92px; }
+  .journey-deck--horizontal .journey-stage__caption { max-width: 140px; }
+  .journey-deck--horizontal .journey-stage__cta { font-size: 0.72rem; padding: 0.35rem 0.7rem; margin-top: 0.4rem; }
+  .journey-deck--horizontal .journey-stage--toddlers     { top:    0; }
+  .journey-deck--horizontal .journey-stage--dream-makers { top:  170px; }
+  .journey-deck--horizontal .journey-stage--mini-makers  { top:  340px; }
+  .journey-deck--horizontal .journey-stage--inventors    { top:  510px; }
+  .journey-deck--horizontal .journey-stage--legends      { top:  680px; }
 }
 
 /* ---- Reduced motion ------------------------------------------------------ */
@@ -290,57 +374,10 @@
 }
 
 /* ==========================================================================
-   Journey page — full-size deck modifier + stage-detail modal
-   Used on /journey. Click on any stage opens #stage-modal with rich content
-   and a "Shop Now" CTA. data-mode="modal" on the deck switches journey.js
-   from inline-expand mode to modal-open mode.
+   Stage detail modal — opened by journey.js when a stage on the home deck
+   (data-mode="modal") is clicked. The standalone /journey page that used
+   .journey-deck--full has been redirected to / so that modifier was removed.
    ========================================================================== */
-
-/* Bigger board (~1.4× the home-page deck) */
-.journey-deck--full .journey-deck__board {
-  max-width: 1120px;
-  height: 1080px;
-}
-
-/* Hide the inline details panel — modal owns the rich content here */
-.journey-deck--full .journey-stage__details { display: none !important; }
-
-/* Stage block: wider, no inline-detail expansion */
-.journey-deck--full .journey-stage { width: 260px; }
-
-/* Bigger zigzag positions (matches the L→R→L→R→L pattern, ~1.38× scale) */
-.journey-deck--full .journey-stage--toddlers     { top:   0;   left:  0;   right: auto; }
-.journey-deck--full .journey-stage--dream-makers { top: 200px; left: auto; right:  0;   }
-.journey-deck--full .journey-stage--mini-makers  { top: 400px; left:  0;   right: auto; }
-.journey-deck--full .journey-stage--inventors    { top: 600px; left: auto; right:  0;   }
-.journey-deck--full .journey-stage--legends      { top: 800px; left:  0;   right: auto; }
-
-/* Bigger blob — 180px for full deck */
-.journey-deck--full .journey-stage__blob {
-  width: 180px;
-  height: 180px;
-}
-
-/* Bigger caption type */
-.journey-deck--full .journey-stage__caption { max-width: 260px; }
-.journey-deck--full .journey-stage__label   { font-size: 1.15rem; line-height: 1.25; }
-.journey-deck--full .journey-stage__product { font-size: 0.95rem; }
-
-/* Subtle pointer cue: invite the click */
-.journey-deck--full .journey-stage__toggle { cursor: pointer; }
-
-/* Tablet / mobile fallback for the full deck */
-@media (max-width: 900px) {
-  .journey-deck--full .journey-stage__blob { width: 150px; height: 150px; }
-  .journey-deck--full .journey-stage,
-  .journey-deck--full .journey-stage__caption { width: auto; max-width: 22rem; }
-}
-@media (max-width: 480px) {
-  .journey-deck--full .journey-stage__blob { width: 120px; height: 120px; }
-  .journey-deck--full .journey-stage__label   { font-size: 1.05rem; }
-  .journey-deck--full .journey-stage__product { font-size: 0.9rem; }
-}
-
 /* ---- Stage detail modal ------------------------------------------------- */
 #stage-modal {
   display: none;

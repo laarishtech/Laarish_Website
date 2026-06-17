@@ -171,7 +171,7 @@
         var lines = Object.keys(data).map(function (k) { return k + ': ' + data[k]; });
         var subject = 'Contact Form Submission';
         var body = encodeURIComponent(lines.join('\n'));
-        var to = form.getAttribute('data-mailto') || 'info@laarish.com';
+        var to = form.getAttribute('data-mailto') || 'laarish@laarish.com';
         window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + body;
         done();
       }

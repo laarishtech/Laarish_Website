@@ -6,6 +6,9 @@
     "redirects": [
       { "source": "/journey", "destination": "/", "type": 301 }
     ],
+    "rewrites": [
+      { "source": "/api/razorpayWebhook",  "function": { "functionId": "razorpayWebhook", "region": "asia-south1" } }
+    ],
     "ignore": [
       "firebase.json",
       "**/.*",
@@ -41,5 +44,29 @@
         ]
       }
     ]
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "runtime": "nodejs20",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "*.local"
+      ]
+    }
+  ],
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "emulators": {
+    "functions": { "port": 5001 },
+    "firestore": { "port": 8081 },
+    "hosting":   { "port": 5000 },
+    "ui":        { "enabled": true, "port": 4000 },
+    "singleProjectMode": true
   }
 }

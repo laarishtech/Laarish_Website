@@ -54,7 +54,7 @@ public_html/
 
 ## Forms
 
-The Contact form on `/contact` posts to FormSubmit.co's AJAX endpoint and delivers messages to `info@laarish.com`. First-ever submission triggers a one-time confirmation email to that inbox; once confirmed, all submissions land directly. If the endpoint is cleared, the form falls back to a `mailto:` to the same address.
+The Contact form on `/contact` posts to FormSubmit.co's AJAX endpoint and delivers messages to `laarish@laarish.com`. First-ever submission triggers a one-time confirmation email to that inbox; once confirmed, all submissions land directly. If the endpoint is cleared, the form falls back to a `mailto:` to the same address.
 
 **Before launch**, choose one of:
 

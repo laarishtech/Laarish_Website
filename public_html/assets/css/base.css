@@ -8,6 +8,10 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* `clip` (vs `hidden`) prevents horizontal page scroll without
+     turning <html> into a scroll container — keeps position: sticky working
+     on the site header. Falls back to `hidden` in older browsers. */
+  overflow-x: clip;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -17,6 +21,12 @@ html {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  /* Safety net: never leave scroll-reveal content hidden or mid-transform
+     for reduced-motion users (guards against ghosting/stuck states). */
+  [data-reveal], .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
@@ -29,6 +39,7 @@ body {
   background-color: var(--bg-page);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;             /* belt and braces — no horizontal page scroll, sticky still works */
 }
 
 /* Headings — Nunito, tight line height */

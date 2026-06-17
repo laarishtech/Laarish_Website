@@ -201,8 +201,9 @@
     .app-intro p {
       font-size: var(--fs-body-lg);
       color: var(--text-muted);
-      max-width: 38rem;
+      max-width: 42rem;
       margin: var(--space-4) auto 0;
+      text-align: left;
     }
 
     /* ---- Five-tab dock --------------------------------------------------- */
@@ -716,8 +717,8 @@
             <h1 class="app-hero__title">Where every kit becomes <em>an adventure</em>.</h1>
             <p class="app-hero__sub">Scan, explore, build, reflect. The Laarish app guides children through real-world profession journeys and school subjects with AI mentors made for kids — privacy-first, ad-free, parent-approved.</p>
             <div class="app-hero__ctas">
-              <button class="btn btn--primary btn--lg js-coming-soon" type="button">Get the App</button>
-              <a class="btn btn--ghost btn--lg" href="#download">See how to install</a>
+              <button class="btn btn--primary btn--lg js-coming-soon" type="button">Notify me at launch</button>
+              <a class="btn btn--ghost btn--lg" href="#download">How it will work</a>
             </div>
           </div>
           <div class="app-hero__visual reveal">
@@ -793,7 +794,7 @@
 
             <div class="day-arc">
               <p class="day-arc__title">Today's Daily Arc</p>
-              <p class="day-arc__sub">Each activity sits at its real time on the curve — sunrise on the left, night on the right.</p>
+              <p class="day-arc__sub">The app maps your child's whole day — morning routine, school subjects, evening learning — onto a single visual arc. Each activity sits at its real time on the curve, so your child always knows what comes next and why it matters — sunrise on the left, night on the right.</p>
 
               <svg viewBox="0 0 480 300" aria-hidden="true">
                 <defs>
@@ -989,7 +990,7 @@
               </svg>
             </span>
             <h3 class="feature-card__title">Badges &amp; certificates</h3>
-            <p class="feature-card__body">Effort gets recognised. Children earn skill badges, completion certificates, and entry into pan-India competitions.</p>
+            <p class="feature-card__body">Effort gets recognised. Children earn skill badges and completion certificates that mark every milestone they reach.</p>
           </article>
 
           <article class="feature-card reveal">
@@ -1045,7 +1046,7 @@
               <li>An AI friend who answers your "why?"</li>
               <li>Real evidence of what you built</li>
               <li>Badges and certificates that say "you did it"</li>
-              <li>Compete with kids across India</li>
+              <li>A learning tree that grows with every activity you complete</li>
             </ul>
           </article>
 
@@ -1094,7 +1095,7 @@
         <div class="download-section">
           <div class="reveal">
             <h2>Get the Laarish app</h2>
-            <p style="font-size: var(--fs-body-lg); color: var(--text-muted); max-width: 32rem;">Coming soon to Android and iOS. Scan the QR or tap a store badge to be the first to know when it launches.</p>
+            <p style="font-size: var(--fs-body-lg); color: var(--text-muted); max-width: 32rem;">Coming soon to Android and iOS. Tap a store badge or scan the code and we&rsquo;ll let you know the moment it launches.</p>
 
             <div class="store-buttons">
               <button class="store-btn js-coming-soon" type="button" aria-label="Get on Google Play (coming soon)">
@@ -1116,12 +1117,12 @@
           </div>
 
           <div class="reveal">
-            <div class="qr-card js-coming-soon" role="button" tabindex="0" aria-label="Scan to install the Laarish app (coming soon)">
+            <div class="qr-card js-coming-soon" role="button" tabindex="0" aria-label="Notify me when the Laarish app launches (coming soon)">
               <div class="qr-card__inner">
-                <img class="qr-card__img" src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=https%3A%2F%2Flaarish.com%2Fapp&color=1A1433&bgcolor=FFF8E7&qzone=1" alt="QR code for the Laarish app" width="240" height="240" loading="lazy">
+                <img class="qr-card__img" src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=https%3A%2F%2Flaarish.com%2Fapp&color=1A1433&bgcolor=FFF8E7&qzone=1" alt="QR code linking to the Laarish app page" width="240" height="240" loading="lazy">
               </div>
-              <p class="qr-card__caption">Scan to install</p>
-              <p class="qr-card__sub">Or tap to learn more</p>
+              <p class="qr-card__caption">Launching soon</p>
+              <p class="qr-card__sub">Tap to get notified</p>
             </div>
           </div>
         </div>
@@ -1159,9 +1160,11 @@
         <div class="site-footer__col">
           <h4>Contact</h4>
           <ul>
-            <li><a href="mailto:info@laarish.com">info@laarish.com</a></li>
+            <li><a href="mailto:laarish@laarish.com">laarish@laarish.com</a></li>
             <li><a href="tel:+918660371431">+91 86603 71431</a></li>
-            <li>#103, 1st Floor, Sri Ram Luxor Apartments,<br>Kannur, Bengaluru, Karnataka 562149, India</li>
+            <li style="font-weight: 600;">Laarish Experiential Toys LLP</li>
+            <li style="font-size: var(--fs-caption); opacity: 0.85;">AI-Enabled EdTech Startup</li>
+            <li>No. 50, Third Floor, Gold Towers,<br>Residency Road, Bengaluru &mdash; 560025, Karnataka, India</li>
             <li style="font-size: var(--fs-caption); opacity: 0.75; margin-top: var(--space-2);">GST: 29AAMFL4078K1ZM</li>
           </ul>
         </div>
@@ -1172,10 +1175,18 @@
             <li><a href="https://app.laarish.com">Vision Discovery App</a></li>
           </ul>
         </div>
+        <div class="site-footer__col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/terms">Terms &amp; Conditions</a></li>
+            <li><a href="/refund">Refund Policy</a></li>
+          </ul>
+        </div>
       </div>
       <div class="site-footer__bottom">
-        <span>&copy; <span data-year>2026</span> Laarish Experiential Toys LLP · Bengaluru, India</span>
-        <span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></span>
+        <span>&copy; <span data-year>2026</span> Laarish Experiential Toys LLP · LLPIN: ACP-1205 · Bengaluru, India</span>
+        <span><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refund">Refund</a></span>
       </div>
     </div>
   </footer>

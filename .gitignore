@@ -6,6 +6,16 @@ firestore-debug.log*
 # Node (in case Firebase CLI installs locally)
 node_modules/
 
+# Secrets — Razorpay etc. Never commit these.
+functions/.secret.local
+functions/.env
+functions/.env.local
+functions/.runtimeconfig.json
+# Razorpay key downloads from the dashboard — keep them out of git.
+rzp-key*.csv
+rzp-key*.txt
+*-key.csv
+
 # OS
 .DS_Store
 Thumbs.db

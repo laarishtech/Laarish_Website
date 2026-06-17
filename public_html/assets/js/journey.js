@@ -27,15 +27,29 @@
   const deckMode = deck.dataset.mode || 'expand';  // 'expand' (home) or 'modal' (journey page)
 
   // ---- Layout: compute blob centers and write SVG path d-attrs -----------
+  // Runs at every viewport — on mobile the deck becomes a horizontal-scroll
+  // carousel that keeps the same alternating top/bottom layout, so the
+  // connector dots still need to render between blob centers. We use
+  // scrollWidth/scrollHeight (not clientWidth) so the SVG covers the entire
+  // scrollable content area, including portions currently off-screen.
   function layout() {
     if (!svg || !board) return;
-    if (isMobile()) { svg.style.display = 'none'; return; }
     svg.style.display = '';
 
+    // Reset to 0 so getBoundingClientRect gives stable coordinates while we measure.
+    const prevScroll = board.scrollLeft;
+    if (prevScroll) board.scrollLeft = 0;
+
     const boardRect = board.getBoundingClientRect();
-    svg.setAttribute('viewBox', `0 0 ${boardRect.width} ${boardRect.height}`);
-    svg.setAttribute('width',  String(boardRect.width));
-    svg.setAttribute('height', String(boardRect.height));
+    const w = Math.max(board.scrollWidth, boardRect.width);
+    const h = Math.max(board.scrollHeight, boardRect.height);
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    svg.setAttribute('width',  String(w));
+    svg.setAttribute('height', String(h));
+    // Inline style beats the base `width: 100%` rule so the SVG can extend
+    // beyond the visible viewport on mobile (horizontal-scroll carousel).
+    svg.style.width  = w + 'px';
+    svg.style.height = h + 'px';
 
     const centers = blobs.map((b) => {
       const r = b.getBoundingClientRect();
@@ -72,10 +86,14 @@
 
       // Cover wipe setup: dasharray = pathLength so the cover is a single dash.
       // dashoffset = 0 means cover fully visible (hides dotted line below).
+      // Once a cover has been wiped (dataset.revealed), keep it wiped on
+      // re-layout — otherwise resize/font-load events would re-cover the
+      // dotted line and hide the path the user already saw drawn.
       const len = coverPaths[i].getTotalLength();
+      const alreadyRevealed = coverPaths[i].dataset.revealed === '1';
       coverPaths[i].style.transition = 'none';
       coverPaths[i].style.strokeDasharray  = String(len);
-      coverPaths[i].style.strokeDashoffset = '0';
+      coverPaths[i].style.strokeDashoffset = alreadyRevealed ? String(len) : '0';
       coverPaths[i].dataset.pathLen = String(len);
     }
 
@@ -94,7 +112,9 @@
   function startReveal() {
     if (!stages[0]) return;
 
-    if (isMobile() || reduceMotion) {
+    // Accessibility short-circuit only — mobile gets the same wipe animation
+    // as desktop (vertical path connecting alternating-side blobs).
+    if (reduceMotion) {
       stages.forEach((s) => s.classList.add('is-visible'));
       return;
     }
@@ -113,6 +133,7 @@
         if (!cover) return;
         const len = parseFloat(cover.dataset.pathLen) || 100;
         cover.style.strokeDashoffset = String(len);
+        cover.dataset.revealed = '1';
       }, wipeAt);
 
       setTimeout(() => {
@@ -179,7 +200,6 @@
         '<p class="stage-modal__tagline"></p>' +
         '<p class="stage-modal__product"></p>' +
         '<ul class="stage-modal__skills"></ul>' +
-        '<a class="btn btn--primary btn--lg stage-modal__cta" href="/shop">Shop Now</a>' +
       '</div>';
     document.body.appendChild(stageModal);
 
@@ -234,9 +254,6 @@
       item.textContent = li.textContent;
       skillsList.appendChild(item);
     });
-
-    const cta = stageModal.querySelector('.stage-modal__cta');
-    cta.setAttribute('href', shopHref);
 
     stageModal.classList.add('is-open');
     stageModal.setAttribute('aria-hidden', 'false');

@@ -1,0 +1,25 @@
+rules_version = '2';
+
+// Default-deny. All writes happen server-side through Cloud Functions running
+// under the Admin SDK, which bypasses these rules. No client-side writes are
+// expected for now (notify-me leads go via a separate path / Zapier when wired).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Orders — fully server-managed. Never readable or writable from a browser.
+    match /orders/{orderId} {
+      allow read, write: if false;
+    }
+
+    // Leads — placeholder collection for future "notify me" persistence.
+    // Locked down for now; relax when client writes are needed.
+    match /leads/{leadId} {
+      allow read, write: if false;
+    }
+
+    // Anything else: deny.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
